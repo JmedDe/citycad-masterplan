@@ -1,42 +1,45 @@
 # CityCad Masterplan
 
-Herramienta de escritorio (Windows) para bocetar, organizar y editar masterplans 2D de ciudades y mapas de videojuegos en metros reales.
+English | [Español](README.es.md)
 
-La hice originalmente para mi propio flujo de trabajo —necesitaba algo con la precisión básica de un CAD, pero pensado para iterar distritos, caminos, zonas verdes y referencias visuales sin pelearme con archivos gigantes ni depender del motor de juego—. La comparto por si a alguien más le resulta útil.
+A Windows desktop tool for sketching, organizing, and editing 2D city masterplans and game maps in real meters.
 
-No es un producto comercial ni tiene un calendario de mantenimiento activo.
+I originally built this for my own workflow — I wanted basic CAD precision tailored for iterating districts, walkways, green areas, and visual references without fighting giant monolithic files or tying maps directly to a game engine. Sharing it in case someone else finds it useful.
 
-![Pantalla de inicio de CityCad Masterplan](docs/screenshots/welcome.jpg)
+This is not a commercial product and has no fixed maintenance schedule.
 
-![Editor 2D de CityCad Masterplan](docs/screenshots/editor.jpg)
+![CityCad Masterplan Welcome Screen](docs/screenshots/welcome.jpg)
 
-## Descargar ejecutable (Windows)
+![CityCad Masterplan 2D Editor](docs/screenshots/editor.jpg)
 
-Si solo quieres probarla sin instalar Python ni Node.js, descarga el `.zip` desde [Releases](https://github.com/JmedDe/citycad-masterplan/releases/latest):
+## Download Executable (Windows)
 
-1. Descarga `CityCadMasterplan-v1.0.0-win64.zip`.
-2. Descomprime la carpeta donde prefieras.
-3. Abre `CityCadMasterplan.exe` (solo requiere Microsoft Edge WebView2, incluido en Windows 11).
+If you just want to try it without installing Python or Node.js, grab the `.zip` from [Releases](https://github.com/JmedDe/citycad-masterplan/releases/latest):
 
-## Qué incluye
+1. Download `CityCadMasterplan-v1.1.0-win64.zip`.
+2. Extract the folder anywhere you like.
+3. Run `CityCadMasterplan.exe` (only requires Microsoft Edge WebView2, preinstalled on Windows 11).
 
-- **Dibujo y edición 2D en metros reales:** distritos (con jerarquía anidada y recorte automático), edificios (rectángulo, polígono, círculo/elipse de hasta 96 lados, patio y anillo), caminos/circuitos cerrados, zonas de entorno/agua y POIs.
-- **Precisión estilo CAD:** OSNAP configurable (extremo, punto medio, centro, perpendicular, intersección, extensión, paralela, etc.), tracking `F11`, Orto `F8`, entrada dinámica junto al cursor (`DYNMODE`), puntero CAD propio, operaciones booleanas (`Shapely`), selección por ventana/cruce y comando `MOVER` por punto base.
-- **Separación Programa ≠ Datos:** cada proyecto vive en su propia carpeta con archivos modulares (`index.json`, `distritos/<ID>/meta.json`, `geometria.json`, `notas.md`, `red_vial/caminos.json`, `entorno/`, `narrativa/`, `catalogo_sellos.json`). Guardado incremental que solo toca los archivos modificados.
-- **Visuales e inspección:** skins procedurales para techos, caminos, parques, agua, fuentes y plazas; iconos vectoriales SVG; modos de vista rápidos (`Atmosférico`, `Zonificación`, `Alturas`, `Movilidad`, `Tensión`, `Fases`, `Activos`).
-- **Interoperabilidad:** importación/auditoría selectiva de `.dxf` por capas (`ezdxf`), versiones A/B con autoguardado y exportación a `DXF`, `SVG`, `GeoJSON` y `PNG` (con `index.json` sincronizado).
-- **Interfaz de escritorio:** ventana sin marco nativo de Windows (`pywebview` + WebView2) con barra de título propia.
+## What It Includes
 
-## Requisitos (si ejecutas desde el código)
+- **2D drawing & editing in real meters:** districts (with nested hierarchy and automatic parent cutout), buildings (rectangle, polygon, circle/ellipse up to 96 sides, courtyard, and ring), paths/closed loops, landscape/water zones, and POIs.
+- **CAD-style precision:** configurable OSNAP (endpoint, midpoint, center, perpendicular, intersection, extension, parallel, etc.), `F11` tracking, `F8` Ortho, cursor dynamic input (`DYNMODE`), custom CAD crosshair, boolean operations (`Shapely`), window/crossing selection, and pure base-point `MOVE`.
+- **Program ≠ Data separation:** each project lives in its own folder with modular files (`index.json`, `distritos/<ID>/meta.json`, `geometria.json`, `notas.md`, `red_vial/caminos.json`, `entorno/`, `narrativa/`, `catalogo_sellos.json`). Incremental saving only writes modified files.
+- **Visuals & inspection:** procedural skins for roofs, paths, parks, water, fountains, and plazas; crisp SVG architectural icons; quick view modes (`Atmospheric`, `Zoning`, `Heights`, `Mobility`, `Tension`, `Phases`, `Assets`).
+- **Bilingual UI (`ES | EN`):** switch between Spanish and English live from the top title bar (persisted locally).
+- **Interoperability:** selective `.dxf` layer auditing/import (`ezdxf`), A/B versions with autosave, and export to `DXF`, `SVG`, `GeoJSON`, and `PNG` (with synced `index.json`).
+- **Custom desktop chrome:** frameless Windows app (`pywebview` + WebView2) with a custom brutalist title bar.
 
-- **Windows 10 / 11** con Microsoft Edge WebView2 Runtime (incluido por defecto en Windows 11).
-- **Python 3.11+** (probado en 3.13).
-- **Node.js 18+** y `npm` (para compilar el frontend).
+## Requirements (running from source)
 
-## Ejecutar en local
+- **Windows 10 / 11** with Microsoft Edge WebView2 Runtime (included in Windows 11).
+- **Python 3.11+** (tested on 3.13).
+- **Node.js 18+** and `npm` (to build the frontend).
+
+## Run Locally
 
 ```powershell
-# 1. Entorno Python
+# 1. Python environment
 python -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
 
@@ -46,35 +49,35 @@ npm install
 npm run build
 cd ..
 
-# 3. Abrir la aplicación
+# 3. Launch the app
 .\.venv\Scripts\python backend\main.py
 ```
 
-Para correr las pruebas del backend:
+To run backend tests:
 
 ```powershell
 .\.venv\Scripts\python -m pytest tests -v
 ```
 
-## Compilar el ejecutable (.exe)
+## Build the Executable (.exe)
 
-El script compila el frontend, ejecuta `pytest` y empaqueta la aplicación con PyInstaller en `dist/CityCadMasterplan/CityCadMasterplan.exe`:
+The build script compiles the frontend, runs `pytest`, and packages the app with PyInstaller into `dist/CityCadMasterplan/CityCadMasterplan.exe`:
 
 ```powershell
 .\scripts\build_exe.ps1
 ```
 
-## Estructura principal
+## Project Layout
 
 ```text
-backend/        API pywebview, persistencia modular, ops CAD, DXF y exportadores
-frontend/       React, TypeScript, Konva, Zustand, iconos SVG y estilos
-assets/         Icono de la aplicación (.ico / .png)
-docs/           Capturas de pantalla
-scripts/        Scripts de desarrollo y build del ejecutable
-tests/          Pruebas unitarias de backend (pytest)
+backend/        pywebview API, modular persistence, CAD ops, DXF & exporters
+frontend/       React, TypeScript, Konva, Zustand, SVG icons, i18n & styles
+assets/         App icon (.ico / .png)
+docs/           Screenshots
+scripts/        Dev and EXE build scripts
+tests/          Backend unit tests (pytest)
 ```
 
-## Licencia
+## License
 
-[PolyForm Noncommercial License 1.0.0](LICENSE) — uso personal, educativo y no comercial permitido conservando la atribución a **JmedDe**. Los mapas y proyectos que diseñes usando el programa son 100% tuyos; no se permite vender ni redistribuir comercialmente el software sin permiso expreso.
+[PolyForm Noncommercial License 1.0.0](LICENSE) — free for personal, educational, and noncommercial use with attribution to **JmedDe**. Maps and projects you create using this software are 100% yours; selling or commercially redistributing the software itself is not permitted without explicit permission.

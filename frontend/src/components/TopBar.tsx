@@ -11,7 +11,8 @@ import {
   Stamp,
   Undo2,
 } from 'lucide-react'
-import { VIEW_MODES } from '../modes/viewModes'
+import { useLocale, useT } from '../i18n/useT'
+import { getViewModes } from '../modes/viewModes'
 import { useEditorStore } from '../store/useEditorStore'
 import type { SaveModalTab } from '../types/masterplan'
 import { NeoButton } from './ui/NeoPrimitives'
@@ -46,6 +47,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   const setCadImportModalOpen = useEditorStore((s) => s.setCadImportModalOpen)
   const undo = useEditorStore((s) => s.undo)
   const redo = useEditorStore((s) => s.redo)
+  const locale = useLocale()
+  const t = useT()
 
   const [historyCounts, setHistoryCounts] = useState({ past: 0, future: 0 })
 
@@ -59,11 +62,12 @@ export const TopBar: React.FC<TopBarProps> = ({
     return unsub
   }, [])
 
-  const mainMode = VIEW_MODES.find((m) => m.id === 'atmosferico')!
-  const spatialModes = VIEW_MODES.filter((m) =>
+  const viewModes = getViewModes(locale)
+  const mainMode = viewModes.find((m) => m.id === 'atmosferico')!
+  const spatialModes = viewModes.filter((m) =>
     ['zonificacion', 'alturas', 'movilidad'].includes(m.id),
   )
-  const narrativeModes = VIEW_MODES.filter((m) =>
+  const narrativeModes = viewModes.filter((m) =>
     ['tension', 'narrativo', 'activos'].includes(m.id),
   )
 
@@ -80,13 +84,16 @@ export const TopBar: React.FC<TopBarProps> = ({
           CITYCAD
         </span>
         <span className="font-semibold text-xs text-[#EDF0F5] truncate max-w-[130px] hidden sm:inline">
-          {projectIndex?.nombre || 'Proyecto'}
+          {projectIndex?.nombre || t('Proyecto', 'Project')}
         </span>
         <span
           title={
             dirtyModules.length > 0
-              ? `${dirtyModules.length} módulos con cambios sin guardar`
-              : 'Todo sincronizado en disco'
+              ? t(
+                  `${dirtyModules.length} módulos con cambios sin guardar`,
+                  `${dirtyModules.length} modules with unsaved changes`,
+                )
+              : t('Todo sincronizado en disco', 'All synced to disk')
           }
           className={`px-1.5 py-0.5 text-[10px] font-mono-tech border shrink-0 ${
             dirtyModules.length > 0
@@ -103,7 +110,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           size="sm"
           variant="secondary"
           disabled={historyCounts.past === 0}
-          title={`Deshacer (Ctrl+Z) · ${historyCounts.past} pasos`}
+          title={t(`Deshacer (Ctrl+Z) · ${historyCounts.past} pasos`, `Undo (Ctrl+Z) · ${historyCounts.past} steps`)}
           onClick={undo}
         >
           <Undo2 className="w-3.5 h-3.5" />
@@ -112,7 +119,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           size="sm"
           variant="secondary"
           disabled={historyCounts.future === 0}
-          title={`Rehacer (Ctrl+Y) · ${historyCounts.future} pasos`}
+          title={t(`Rehacer (Ctrl+Y) · ${historyCounts.future} pasos`, `Redo (Ctrl+Y) · ${historyCounts.future} steps`)}
           onClick={redo}
         >
           <Redo2 className="w-3.5 h-3.5" />
@@ -121,18 +128,24 @@ export const TopBar: React.FC<TopBarProps> = ({
           size="sm"
           variant={dirtyModules.length > 0 ? 'mint' : 'secondary'}
           disabled={busy || dirtyModules.length === 0}
-          title="Guardar cambios incrementales (Ctrl+S)"
+          title={t('Guardar cambios incrementales (Ctrl+S)', 'Save incremental changes (Ctrl+S)')}
           onClick={onSave}
         >
           <Save className="w-3.5 h-3.5" />
-          <span className="hidden md:inline">Guardar</span>
+          <span className="hidden md:inline">{t('Guardar', 'Save')}</span>
         </NeoButton>
         <button
           onClick={() => onOpenSaveModal('save')}
           title={
             autosaveMinutes > 0
-              ? `Opciones de guardado, Versiones A/B y Formatos (Auto-guardado: ${autosaveMinutes}m)`
-              : 'Opciones de guardado, Versiones A/B y Exportar formatos (Ctrl+Shift+S)'
+              ? t(
+                  `Opciones de guardado, Versiones A/B y Formatos (Auto-guardado: ${autosaveMinutes}m)`,
+                  `Save options, A/B Versions & Formats (Autosave: ${autosaveMinutes}m)`,
+                )
+              : t(
+                  'Opciones de guardado, Versiones A/B y Exportar formatos (Ctrl+Shift+S)',
+                  'Save options, A/B Versions & Export formats (Ctrl+Shift+S)',
+                )
           }
           className="relative px-1.5 py-1.5 bg-[#161B24] hover:bg-[#1F2736] border border-[#2A3242] text-[#94A0B8] hover:text-white cursor-pointer"
         >
@@ -197,18 +210,18 @@ export const TopBar: React.FC<TopBarProps> = ({
           size="sm"
           variant="secondary"
           active={stampsWindowOpen}
-          title="Abrir/cerrar Catálogo de Sellos a escala real (K)"
+          title={t('Abrir/cerrar Catálogo de Sellos a escala real (K)', 'Toggle 1:1 Stamp Catalog (K)')}
           onClick={toggleStampsWindow}
         >
           <Stamp className="w-3.5 h-3.5" />
-          <span className="hidden xl:inline">Sellos</span>
+          <span className="hidden xl:inline">{t('Sellos', 'Stamps')}</span>
           <span className="text-[10px] font-mono-tech opacity-60 hidden lg:inline">K</span>
         </NeoButton>
 
         <NeoButton
           size="sm"
           variant="secondary"
-          title="Auditar e importar archivo CAD (.DXF)"
+          title={t('Auditar e importar archivo CAD (.DXF)', 'Audit and import CAD file (.DXF)')}
           onClick={() => setCadImportModalOpen(true)}
         >
           <FileCode2 className="w-3.5 h-3.5 text-[#38BDF8]" />
@@ -219,11 +232,11 @@ export const TopBar: React.FC<TopBarProps> = ({
           size="sm"
           variant="secondary"
           active={layersWindowOpen}
-          title="Abrir/cerrar ventana de Capas, Árbol y Ambientación (L)"
+          title={t('Abrir/cerrar ventana de Capas, Árbol y Ambientación (L)', 'Toggle Layers, Tree & Atmosphere (L)')}
           onClick={() => toggleLayersWindow()}
         >
           <Layers className="w-3.5 h-3.5" />
-          <span>Capas</span>
+          <span>{t('Capas', 'Layers')}</span>
           <span className="text-[10px] font-mono-tech opacity-60 hidden lg:inline">L</span>
         </NeoButton>
 
@@ -231,17 +244,17 @@ export const TopBar: React.FC<TopBarProps> = ({
           size="sm"
           variant="primary"
           disabled={busy}
-          title="Sincroniza index.json y genera exports/mapa_actual.png"
+          title={t('Sincroniza index.json y genera exports/mapa_actual.png', 'Sync index.json and generate exports/mapa_actual.png')}
           onClick={onExportAi}
         >
           <Sparkles className="w-3.5 h-3.5" />
-          <span className="hidden lg:inline">Exportar IA</span>
+          <span className="hidden lg:inline">{t('Exportar IA', 'Export AI')}</span>
         </NeoButton>
 
         <NeoButton
           size="sm"
           variant="ghost"
-          title="Abrir carpeta del proyecto en el Explorador"
+          title={t('Abrir carpeta del proyecto en el Explorador', 'Open project folder in Explorer')}
           onClick={onOpenFolder}
         >
           <FolderOpen className="w-3.5 h-3.5" />
@@ -250,7 +263,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <NeoButton
           size="sm"
           variant="ghost"
-          title="Cerrar proyecto y volver a inicio"
+          title={t('Cerrar proyecto y volver a inicio', 'Close project and return home')}
           onClick={onRequestCloseProject}
         >
           <LogOut className="w-3.5 h-3.5" />

@@ -165,3 +165,133 @@ export const LANDSCAPE_TYPE_STYLES: Record<
   plaza: { label: 'Plaza / Explanada', color: '#1B202A', stroke: '#94A3B8' },
   terreno_estepa: { label: 'Terreno natural / Explanada', color: '#191B21', stroke: '#64748B' },
 }
+
+export function getPatternLabel(key: PatternType, locale: 'es' | 'en'): string {
+  if (locale === 'es') return PATTERN_LABELS[key]
+  const en: Record<PatternType, string> = {
+    solid: 'Solid',
+    diagonal: 'Diagonal ///',
+    cross: 'Grid ###',
+    dots: 'Dots ···',
+    construction: 'WIP / Unfinished',
+  }
+  return en[key]
+}
+
+export function getNarrativeLabel(key: NarrativeState, locale: 'es' | 'en'): string {
+  if (locale === 'es') return NARRATIVE_LABELS[key]
+  const en: Record<NarrativeState, string> = {
+    vacia: 'Phase 1 (Initial)',
+    transicion: 'Phase 2 (Transition)',
+    llena: 'Phase 3 (Advanced)',
+  }
+  return en[key]
+}
+
+export function getAssetStateLabel(key: AssetState, locale: 'es' | 'en'): string {
+  if (locale === 'es') return ASSET_STATE_LABELS[key]
+  const en: Record<AssetState, string> = {
+    real_en_motor: 'Ready in engine',
+    en_curso: 'In production (3D)',
+    placeholder: 'Blockout / Placeholder',
+    libre: 'Open space',
+  }
+  return en[key]
+}
+
+export function getRoadTypeLabel(key: RoadType, locale: 'es' | 'en'): string {
+  if (locale === 'es') return ROAD_TYPE_STYLES[key].label
+  const en: Record<RoadType, string> = {
+    bulevar_peatonal: 'Pedestrian Boulevard',
+    paseo: 'Promenade / Walkway',
+    pasaje: 'Passage / Alley',
+    ruta_skate: 'Fast Lane / Mobility',
+    acceso_servicio: 'Service / Vehicle Access',
+  }
+  return en[key]
+}
+
+export function getPoiTypeLabel(key: PoiType, locale: 'es' | 'en'): string {
+  if (locale === 'es') return POI_TYPE_COLORS[key].label
+  const en: Record<PoiType, string> = {
+    spawn: 'Spawn / Start',
+    hito: 'Architectural Landmark',
+    mision: 'Mission / Key Event',
+    evento: 'Narrative Event',
+    vista: 'Viewpoint / Sightline',
+    servicio: 'Service / Technical',
+  }
+  return en[key]
+}
+
+export function getLandscapeLabel(key: LandscapeType, locale: 'es' | 'en'): string {
+  if (locale === 'es') return LANDSCAPE_TYPE_STYLES[key].label
+  const en: Record<LandscapeType, string> = {
+    area_verde: 'Green Area / Park',
+    agua: 'Water Body / Lake',
+    fuente: 'Fountain / Pond',
+    plaza: 'Plaza / Esplanade',
+    terreno_estepa: 'Natural Terrain',
+  }
+  return en[key]
+}
+
+export function getBackdropPresets(locale: 'es' | 'en'): Array<{ id: BackdropPreset; label: string }> {
+  if (locale === 'es') return BACKDROP_PRESETS
+  return [
+    { id: 'estepa_fria', label: 'Open Topographic' },
+    { id: 'hormigon_brutalista', label: 'Architectural Concrete' },
+    { id: 'niebla_nocturna', label: 'Night Atmosphere' },
+    { id: 'ninguno', label: 'None (Clean Canvas)' },
+    { id: 'personalizado', label: 'Custom Image...' },
+  ]
+}
+
+export function getIconCatalog(locale: 'es' | 'en'): Array<{ key: IconKey; label: string; accent: string }> {
+  if (locale === 'es') return ICON_CATALOG
+  return [
+    { key: '', label: 'Auto', accent: '#647088' },
+    { key: 'torre', label: 'Tower', accent: '#E5A93C' },
+    { key: 'comercial', label: 'Commercial', accent: '#FB923C' },
+    { key: 'residencial', label: 'Residential', accent: '#A78BFA' },
+    { key: 'parque', label: 'Park / Plaza', accent: '#34D399' },
+    { key: 'skate', label: 'Mobility / Flow', accent: '#38BDF8' },
+    { key: 'narrativa', label: 'Event / POI', accent: '#F43F5E' },
+  ]
+}
+
+export function getBuildingSkins(locale: 'es' | 'en'): Array<{ key: BuildingSkinKey; label: string }> {
+  if (locale === 'es') return BUILDING_SKINS
+  return [
+    { key: '', label: 'Automatic (by icon/type)' },
+    { key: 'techo_torre', label: 'Tower HVAC Roof' },
+    { key: 'techo_comercial', label: 'Skylight Gallery Roof' },
+    { key: 'techo_residencial', label: 'Courtyard Roof' },
+    { key: 'techo_plaza', label: 'Granite Plaza Surface' },
+    { key: 'techo_skate', label: 'Open Deck / Platform' },
+    { key: 'techo_servicio', label: 'Industrial Metal Roof' },
+    { key: 'none', label: 'No skin (flat color)' },
+  ]
+}
+
+export function getRoadSkins(locale: 'es' | 'en'): Array<{ key: RoadSkinKey; label: string }> {
+  if (locale === 'es') return ROAD_SKINS
+  return [
+    { key: '', label: 'Automatic (by typology)' },
+    { key: 'via_adoquin', label: 'Cobblestone / Granite' },
+    { key: 'via_skate', label: 'Smooth Concrete (Fast Lane)' },
+    { key: 'via_servicio', label: 'Dark Service Asphalt' },
+    { key: 'none', label: 'No skin (flat color)' },
+  ]
+}
+
+export function getDistrictSkins(locale: 'es' | 'en'): Array<{ key: DistrictSkinKey; label: string }> {
+  if (locale === 'es') return DISTRICT_SKINS
+  return [
+    { key: '', label: 'No surface texture' },
+    { key: 'techo_plaza', label: 'Urban Granite' },
+    { key: 'estepa_fria', label: 'Open Ground / Terrain' },
+    { key: 'hormigon_brutalista', label: 'Architectural Concrete' },
+    { key: 'techo_residencial', label: 'Courtyard / Gravel Pattern' },
+  ]
+}

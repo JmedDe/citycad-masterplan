@@ -1,5 +1,10 @@
 import { create } from 'zustand'
 import { temporal } from 'zundo'
+import {
+  detectInitialLocale,
+  LOCALE_STORAGE_KEY,
+  type AppLocale,
+} from '../i18n/i18n'
 import type {
   AreaDrawMode,
   BuildingDrawMode,
@@ -62,6 +67,7 @@ export interface DocumentSlice {
 
 export interface EditorState extends DocumentSlice {
   projectPath: string | null
+  locale: AppLocale
   dirtyModules: string[]
   lastSavedAt: string | null
   viewMode: ViewMode
@@ -113,6 +119,7 @@ export interface EditorState extends DocumentSlice {
 
   // UI state
   setViewMode: (mode: ViewMode) => void
+  setLocale: (locale: AppLocale) => void
   setActiveTool: (tool: EditorTool) => void
   setSelected: (sel: SelectedEntity) => void
   toggleBuildingInSelection: (districtId: string, id: string) => void
@@ -557,6 +564,7 @@ export const useEditorStore = create<EditorState>()(
   temporal(
     (set, get) => ({
       projectPath: null,
+      locale: detectInitialLocale(),
       projectIndex: null,
       districts: [],
       roads: { schema_version: 1, caminos: [] },
@@ -802,6 +810,15 @@ export const useEditorStore = create<EditorState>()(
       },
 
       setViewMode: (viewMode) => set({ viewMode }),
+      setLocale: (locale) => {
+        try {
+          window.localStorage.setItem(LOCALE_STORAGE_KEY, locale)
+          document.documentElement.lang = locale
+        } catch {
+          // ignore storage/DOM errors
+        }
+        set({ locale })
+      },
       setActiveTool: (activeTool) =>
         set((s) => ({
           activeTool,

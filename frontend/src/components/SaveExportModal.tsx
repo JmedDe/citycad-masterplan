@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react'
 import { desktopApi } from '../api/bridge'
+import { useT } from '../i18n/useT'
 import { useEditorStore } from '../store/useEditorStore'
 import type {
   ExportFormatResult,
@@ -120,6 +121,7 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
   autosaveMinutes,
   onChangeAutosaveMinutes,
 }) => {
+  const t = useT()
   const activeTab = useEditorStore((s) => s.saveModalTab)
   const setActiveTab = useEditorStore((s) => s.setSaveModalTab)
   const projectPath = useEditorStore((s) => s.projectPath)
@@ -288,9 +290,9 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
   }
 
   const tabs: Array<{ id: SaveModalTab; label: string; icon: React.ReactNode }> = [
-    { id: 'save', label: 'Guardado', icon: <Save className="w-3.5 h-3.5" /> },
-    { id: 'versions', label: 'Versiones A/B', icon: <History className="w-3.5 h-3.5" /> },
-    { id: 'export', label: 'Exportar Formatos', icon: <Download className="w-3.5 h-3.5" /> },
+    { id: 'save', label: t('Guardado', 'Save'), icon: <Save className="w-3.5 h-3.5" /> },
+    { id: 'versions', label: t('Versiones A/B', 'A/B Versions'), icon: <History className="w-3.5 h-3.5" /> },
+    { id: 'export', label: t('Exportar Formatos', 'Export Formats'), icon: <Download className="w-3.5 h-3.5" /> },
   ]
 
   return (
@@ -306,7 +308,7 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
           <div className="flex items-center gap-2">
             <Save className="w-4 h-4 text-[#E5A93C]" />
             <span className="text-xs font-bold uppercase tracking-wider text-[#EDF0F5]">
-              Guardado, Versiones y Formatos
+              {t('Guardado, Versiones y Formatos', 'Save, Versions & Formats')}
             </span>
           </div>
           <button
@@ -346,17 +348,19 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
                     {dirtyModules.length > 0 ? (
                       <>
                         <span className="w-2 h-2 bg-[#F43F5E] rounded-full" />
-                        <span>{dirtyModules.length} módulo(s) con cambios sin guardar</span>
+                        <span>
+                          {dirtyModules.length} {t('módulo(s) con cambios sin guardar', 'module(s) with unsaved changes')}
+                        </span>
                       </>
                     ) : (
                       <>
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />
-                        <span>Todo sincronizado en disco</span>
+                        <span>{t('Todo sincronizado en disco', 'All synced to disk')}</span>
                       </>
                     )}
                   </div>
                   <div className="text-[10.5px] font-mono-tech text-[#7D8BA3]">
-                    Última escritura: {formatIsoShort(projectIndex?.actualizado_el || '') || '—'}
+                    {t('Última escritura:', 'Last write:')} {formatIsoShort(projectIndex?.actualizado_el || '') || '—'}
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -367,7 +371,7 @@ export const SaveExportModal: React.FC<SaveExportModalProps> = ({
                     onClick={handleQuickBackup}
                   >
                     <History className="w-3.5 h-3.5 text-[#38BDF8]" />
-                    Respaldo rápido
+                    {t('Respaldo rápido', 'Quick backup')}
                   </NeoButton>
                   <NeoButton
                     size="sm"

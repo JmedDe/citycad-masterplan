@@ -119,7 +119,7 @@ class MasterplanAPI:
             return _ok(
                 {
                     "app_name": "CityCad Masterplan",
-                    "version": "1.0.0",
+                    "version": "1.1.0",
                     "recent_projects": project_store.get_recent_projects(),
                     "default_demo_root": default_demo_root,
                 }

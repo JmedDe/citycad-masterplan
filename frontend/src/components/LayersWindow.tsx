@@ -16,6 +16,7 @@ import {
 import { desktopApi } from '../api/bridge'
 import { getBackdropUrl } from '../canvas/assetLoader'
 import { buildingCentroid, computeDistrictHierarchy } from '../canvas/coords'
+import { useT } from '../i18n/useT'
 import { useEditorStore } from '../store/useEditorStore'
 import { BACKDROP_PRESETS, POI_TYPE_COLORS } from '../theme/palettes'
 import type {
@@ -28,21 +29,24 @@ import { NeoButton, NeoInput } from './ui/NeoPrimitives'
 const LAYER_ROWS: Array<{
   key: keyof LayerVisibility
   lockKey?: keyof LayerLock
-  label: string
-  desc: string
+  labelEs: string
+  labelEn: string
+  descEs: string
+  descEn: string
 }> = [
-  { key: 'backdrop', label: 'Fondo 2D', desc: 'Imagen atmosférica base del mapa' },
-  { key: 'cadOverlay', label: 'Calco CAD (.DXF)', desc: 'Vectores originales apagables de referencia' },
-  { key: 'grid', label: 'Grilla metros', desc: 'Retícula y cotas en metros reales' },
-  { key: 'districts', lockKey: 'districts', label: 'Distritos', desc: 'Zonas y polígonos maestros' },
-  { key: 'landscape', lockKey: 'landscape', label: 'Paisaje / Agua', desc: 'Áreas verdes, fuentes, lagos y plazas' },
-  { key: 'roads', lockKey: 'roads', label: 'Caminos y Rutas', desc: 'Bulevares, vías rápidas y accesos' },
-  { key: 'buildings', lockKey: 'buildings', label: 'Edificios y Bloques', desc: 'Huellas 2D y techos' },
-  { key: 'pois', lockKey: 'pois', label: 'Hitos / POIs', desc: 'Eventos narrativos y spawns' },
-  { key: 'labels', label: 'Etiquetas e IDs', desc: 'Identificadores sobre el plano' },
+  { key: 'backdrop', labelEs: 'Fondo 2D', labelEn: '2D Backdrop', descEs: 'Imagen atmosférica base del mapa', descEn: 'Base atmospheric map image' },
+  { key: 'cadOverlay', labelEs: 'Calco CAD (.DXF)', labelEn: 'CAD Underlay (.DXF)', descEs: 'Vectores originales apagables de referencia', descEn: 'Toggleable reference CAD vectors' },
+  { key: 'grid', labelEs: 'Grilla metros', labelEn: 'Meter Grid', descEs: 'Retícula y cotas en metros reales', descEn: 'Grid and labels in real meters' },
+  { key: 'districts', lockKey: 'districts', labelEs: 'Distritos', labelEn: 'Districts', descEs: 'Zonas y polígonos maestros', descEn: 'Zones and master polygons' },
+  { key: 'landscape', lockKey: 'landscape', labelEs: 'Paisaje / Agua', labelEn: 'Landscape / Water', descEs: 'Áreas verdes, fuentes, lagos y plazas', descEn: 'Parks, fountains, lakes, and plazas' },
+  { key: 'roads', lockKey: 'roads', labelEs: 'Caminos y Rutas', labelEn: 'Paths & Routes', descEs: 'Bulevares, vías rápidas y accesos', descEn: 'Boulevards, fast lanes, and access ways' },
+  { key: 'buildings', lockKey: 'buildings', labelEs: 'Edificios y Bloques', labelEn: 'Buildings & Blocks', descEs: 'Huellas 2D y techos', descEn: '2D footprints and roofs' },
+  { key: 'pois', lockKey: 'pois', labelEs: 'Hitos / POIs', labelEn: 'Landmarks / POIs', descEs: 'Eventos narrativos y spawns', descEn: 'Events, landmarks, and spawns' },
+  { key: 'labels', labelEs: 'Etiquetas e IDs', labelEn: 'Labels & IDs', descEs: 'Identificadores sobre el plano', descEn: 'Identifiers on the map' },
 ]
 
 export const LayersWindow: React.FC = () => {
+  const t = useT()
   const open = useEditorStore((s) => s.layersWindowOpen)
   const tab = useEditorStore((s) => s.layersWindowTab)
   const setTab = useEditorStore((s) => s.setLayersWindowTab)
@@ -155,26 +159,26 @@ export const LayersWindow: React.FC = () => {
       >
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EDF0F5]">
           <GripHorizontal className="w-3.5 h-3.5 text-[#E5A93C]" />
-          <span>Gestor de Escena y Capas</span>
+          <span>{t('Gestor de Escena y Capas', 'Scene & Layer Manager')}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setPos({ x: 252, y: 74 })}
-            title="Posicionar a la izquierda"
+            title={t('Posicionar a la izquierda', 'Dock left')}
             className="text-[10px] font-mono-tech px-1.5 py-0.5 bg-[#0E1117] border border-[#2A3242] text-[#94A0B8] hover:text-white cursor-pointer"
           >
-            IZQ
+            {t('IZQ', 'L')}
           </button>
           <button
             onClick={() => setPos({ x: Math.max(252, window.innerWidth - 710), y: 74 })}
-            title="Posicionar a la derecha"
+            title={t('Posicionar a la derecha', 'Dock right')}
             className="text-[10px] font-mono-tech px-1.5 py-0.5 bg-[#0E1117] border border-[#2A3242] text-[#94A0B8] hover:text-white cursor-pointer"
           >
-            DER
+            {t('DER', 'R')}
           </button>
           <button
             onClick={() => setOpen(false)}
-            title="Cerrar (L)"
+            title={t('Cerrar (L)', 'Close (L)')}
             className="p-1 text-[#94A0B8] hover:text-[#F43F5E] cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -193,7 +197,7 @@ export const LayersWindow: React.FC = () => {
           }`}
         >
           <Layers className="w-3.5 h-3.5" />
-          Capas
+          {t('Capas', 'Layers')}
         </button>
         <button
           onClick={() => setTab('tree')}
@@ -204,7 +208,7 @@ export const LayersWindow: React.FC = () => {
           }`}
         >
           <FolderTree className="w-3.5 h-3.5" />
-          Árbol
+          {t('Árbol', 'Tree')}
         </button>
         <button
           onClick={() => setTab('backdrop')}
@@ -215,7 +219,7 @@ export const LayersWindow: React.FC = () => {
           }`}
         >
           <ImageIcon className="w-3.5 h-3.5" />
-          Fondo 2D
+          {t('Fondo 2D', '2D Backdrop')}
         </button>
       </div>
 
@@ -233,13 +237,13 @@ export const LayersWindow: React.FC = () => {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold text-[#EDF0F5]">
-                      {row.label}
+                      {t(row.labelEs, row.labelEn)}
                     </span>
                     <span className="text-[10px] font-mono-tech px-1.5 py-0.2 bg-[#171C26] border border-[#2A3242] text-[#94A0B8]">
                       {counts[row.key]}
                     </span>
                   </div>
-                  <div className="text-[10px] text-[#647088] truncate">{row.desc}</div>
+                  <div className="text-[10px] text-[#647088] truncate">{t(row.descEs, row.descEn)}</div>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">

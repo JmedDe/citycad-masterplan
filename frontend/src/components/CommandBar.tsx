@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { Terminal } from 'lucide-react'
 import { executeCadCommand } from '../commands/cadCommands'
+import { useT } from '../i18n/useT'
 
 interface CommandBarProps {
   onSave: () => Promise<void>
@@ -10,6 +11,7 @@ interface CommandBarProps {
 export const CommandBar: React.FC<CommandBarProps> = ({ onSave, onExportAi }) => {
   const [cmd, setCmd] = useState('')
   const inputRef = useRef<HTMLInputElement | null>(null)
+  const t = useT()
 
   const execute = async (raw: string) => {
     await executeCadCommand(raw, { onSave, onExportAi })
@@ -36,7 +38,10 @@ export const CommandBar: React.FC<CommandBarProps> = ({ onSave, onExportAi }) =>
             inputRef.current?.blur()
           }
         }}
-        placeholder="Comando rápido: FILLET 8, SMOOTH, RECTO, OFFSET 6, MIRROR X, ARRAY 3 2, UNION, SAVE (o escribe con algo seleccionado)"
+        placeholder={t(
+          'Comando rápido: FILLET 8, SMOOTH, RECTO, OFFSET 6, MIRROR X, ARRAY 3 2, UNION, SAVE (o escribe con algo seleccionado)',
+          'Quick command: FILLET 8, SMOOTH, RECTO, OFFSET 6, MIRROR X, ARRAY 3 2, UNION, MOVE, SAVE (or type with selection)',
+        )}
         className="flex-1 bg-transparent text-[#EDF0F5] placeholder:text-[#4F5A70] focus:outline-none text-[11px]"
       />
     </div>

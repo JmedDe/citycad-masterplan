@@ -60,7 +60,8 @@ import {
   resolveBuildingIconKey,
   resolvePoiIconKey,
 } from '../modes/viewModes'
-import { LANDSCAPE_TYPE_STYLES, POI_TYPE_COLORS } from '../theme/palettes'
+import { useLocale, useT } from '../i18n/useT'
+import { getLandscapeLabel, LANDSCAPE_TYPE_STYLES, POI_TYPE_COLORS } from '../theme/palettes'
 import type {
   AreaDrawMode,
   BuildingDrawMode,
@@ -277,6 +278,8 @@ export const MasterplanCanvas = React.forwardRef<
   const [isDraggingEntity, setIsDraggingEntity] = useState(false)
   const [isTransformingEntity, setIsTransformingEntity] = useState(false)
   const [pointerScreen, setPointerScreen] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
+  const locale = useLocale()
+  const t = useT()
 
   // Input dinámico junto al cursor (estilo AutoCAD DYNMODE)
   const [dynActiveField, setDynActiveField] = useState<'A' | 'B'>('A')
@@ -6222,12 +6225,15 @@ export const MasterplanCanvas = React.forwardRef<
           onMouseDown={(e) => e.stopPropagation()}
         >
           <span className="text-[#38BDF8] font-bold">
-            MOVER ({Math.max(selectedItems.length, selected ? 1 : 0)})
+            {t('MOVER', 'MOVE')} ({Math.max(selectedItems.length, selected ? 1 : 0)})
           </span>
           <span className="text-[#CBD3E1]">
             {!moveBasePt
-              ? 'Clic en punto base con OSNAP'
-              : 'Clic en destino o teclea ΔL + Tab + ∠ + Enter'}
+              ? t('Clic en punto base con OSNAP', 'Click base point with OSNAP')
+              : t(
+                  'Clic en destino o teclea ΔL + Tab + ∠ + Enter',
+                  'Click destination or type ΔL + Tab + ∠ + Enter',
+                )}
           </span>
           <button
             onClick={() => cancelMoveCommand()}
@@ -6341,10 +6347,10 @@ export const MasterplanCanvas = React.forwardRef<
           <div className="flex items-center gap-1 bg-[#0B0D11] p-0.5 border border-[#2A3242]">
             {(
               [
-                ['distance', '1 Distancia'],
-                ['area', '2 Área'],
-                ['angle', '3 Ángulo'],
-                ['radius', '4 Radio'],
+                ['distance', t('1 Distancia', '1 Distance')],
+                ['area', t('2 Área', '2 Area')],
+                ['angle', t('3 Ángulo', '3 Angle')],
+                ['radius', t('4 Radio', '4 Radius')],
               ] as Array<[RulerMode, string]>
             ).map(([mId, lbl]) => (
               <button
@@ -6365,16 +6371,16 @@ export const MasterplanCanvas = React.forwardRef<
             <div className="flex items-center gap-3">
               <span>
                 {rulerPoints.length === 0
-                  ? 'Clic inicio (L+Tab+∠ o Esc limpia)'
+                  ? t('Clic inicio (L+Tab+∠ o Esc limpia)', 'Click start (L+Tab+∠ or Esc clears)')
                   : `TOTAL: ${rulerTotalMeters} m`}
               </span>
               {rulerPoints.length > 0 && (
                 <>
                   <span className="border-l border-[#2A3242] pl-2.5">
-                    Pie: <b className="text-[#EDF0F5]">{rulerTimes.walk}</b>
+                    {t('Pie', 'Walk')}: <b className="text-[#EDF0F5]">{rulerTimes.walk}</b>
                   </span>
                   <span>
-                    Rápido: <b className="text-[#38BDF8]">{rulerTimes.skate}</b>
+                    {t('Rápido', 'Fast')}: <b className="text-[#38BDF8]">{rulerTimes.skate}</b>
                   </span>
                 </>
               )}
@@ -6455,7 +6461,7 @@ export const MasterplanCanvas = React.forwardRef<
 
       {activeTool === 'landscape' && (
         <div className="absolute top-3 left-1/2 -translate-x-1/2 dark-card px-3 py-1.5 flex flex-wrap items-center gap-2 text-[11px] font-mono-tech text-[#EDF0F5] border-t-2 border-t-[#34D399]">
-          <span className="text-[#34D399] font-bold">ENTORNO:</span>
+          <span className="text-[#34D399] font-bold">{t('ENTORNO:', 'LANDSCAPE:')}</span>
           <div className="flex items-center gap-1 bg-[#0B0D11] p-0.5 border border-[#2A3242]">
             {(Object.keys(LANDSCAPE_TYPE_STYLES) as LandscapeType[]).map((tKey) => (
               <button
@@ -6467,17 +6473,17 @@ export const MasterplanCanvas = React.forwardRef<
                     : 'text-[#94A0B8] hover:text-white'
                 }`}
               >
-                {LANDSCAPE_TYPE_STYLES[tKey].label.split('/')[0].trim()}
+                {getLandscapeLabel(tKey, locale).split('/')[0].trim()}
               </button>
             ))}
           </div>
           <div className="flex items-center gap-1 bg-[#0B0D11] p-0.5 border border-[#2A3242]">
             {(
               [
-                ['polygon', '1 Polígono'],
+                ['polygon', t('1 Polígono', '1 Polygon')],
                 ['rect', '2 Rect'],
-                ['circle', '3 Círculo'],
-                ['ellipse', '4 Elipse'],
+                ['circle', t('3 Círculo', '3 Circle')],
+                ['ellipse', t('4 Elipse', '4 Ellipse')],
               ] as Array<[AreaDrawMode, string]>
             ).map(([mId, lbl]) => (
               <button
@@ -6495,7 +6501,7 @@ export const MasterplanCanvas = React.forwardRef<
           </div>
           {(landscapeDrawMode === 'circle' || landscapeDrawMode === 'ellipse') && (
             <div className="flex items-center gap-1 border-l border-[#2A3242] pl-2">
-              <span className="text-[#94A0B8] text-[10px]">Lados:</span>
+              <span className="text-[#94A0B8] text-[10px]">{t('Lados:', 'Sides:')}</span>
               {[96, 64, 32, 12, 8, 6].map((sides) => (
                 <button
                   key={sides}
@@ -6513,26 +6519,26 @@ export const MasterplanCanvas = React.forwardRef<
           )}
           <span className="text-[#94A0B8] text-[10px] hidden lg:inline">
             {landscapeDrawMode === 'polygon'
-              ? `(${draftLandscape.length}v · L+Tab+∠ · Enter cierra)`
+              ? `(${draftLandscape.length}v · L+Tab+∠ · ${t('Enter cierra', 'Enter closes')})`
               : landscapeDrawMode === 'circle'
-                ? 'Clic centro → Radio (teclea R + Enter)'
-                : 'Clic/arrastra esquina (teclea W+Tab+H+Enter)'}
+                ? t('Clic centro → Radio (teclea R + Enter)', 'Click center → Radius (type R + Enter)')
+                : t('Clic/arrastra esquina (teclea W+Tab+H+Enter)', 'Click/drag corner (type W+Tab+H+Enter)')}
           </span>
         </div>
       )}
 
       {activeTool === 'building' && (
         <div className="absolute top-3 left-1/2 -translate-x-1/2 dark-card px-3 py-1.5 flex flex-wrap items-center gap-2.5 text-[11px] font-mono-tech text-[#EDF0F5] border-t-2 border-t-[#38BDF8]">
-          <span className="text-[#38BDF8] font-bold">EDIFICIO:</span>
+          <span className="text-[#38BDF8] font-bold">{t('EDIFICIO:', 'BUILDING:')}</span>
           <div className="flex items-center gap-1 bg-[#0B0D11] p-0.5 border border-[#2A3242]">
             {(
               [
                 ['rect', '1 Rect'],
-                ['polygon', '2 Polígono'],
-                ['circle', '3 Círculo'],
-                ['ellipse', '4 Elipse'],
-                ['courtyard', '5 Patio'],
-                ['ring', '6 Anillo'],
+                ['polygon', t('2 Polígono', '2 Polygon')],
+                ['circle', t('3 Círculo', '3 Circle')],
+                ['ellipse', t('4 Elipse', '4 Ellipse')],
+                ['courtyard', t('5 Patio', '5 Courtyard')],
+                ['ring', t('6 Anillo', '6 Ring')],
               ] as Array<[BuildingDrawMode, string]>
             ).map(([mId, lbl]) => (
               <button
@@ -6553,7 +6559,7 @@ export const MasterplanCanvas = React.forwardRef<
             buildingDrawMode === 'ellipse' ||
             buildingDrawMode === 'ring') && (
             <div className="flex items-center gap-1 border-l border-[#2A3242] pl-2">
-              <span className="text-[#94A0B8] text-[10px]">Lados:</span>
+              <span className="text-[#94A0B8] text-[10px]">{t('Lados:', 'Sides:')}</span>
               {[96, 64, 32, 12, 8, 6].map((sides) => (
                 <button
                   key={sides}
@@ -6572,7 +6578,7 @@ export const MasterplanCanvas = React.forwardRef<
 
           {(buildingDrawMode === 'courtyard' || buildingDrawMode === 'ring') && (
             <div className="flex items-center gap-1 border-l border-[#2A3242] pl-2">
-              <span className="text-[#94A0B8] text-[10px]">Ala:</span>
+              <span className="text-[#94A0B8] text-[10px]">{t('Ala:', 'Wing:')}</span>
               {[6, 10, 14, 20].map((wing) => (
                 <button
                   key={wing}
@@ -6591,24 +6597,24 @@ export const MasterplanCanvas = React.forwardRef<
 
           <span className="text-[#94A0B8] text-[10px] hidden lg:inline">
             {buildingDrawMode === 'polygon'
-              ? `(${draftBuildingPoly.length}v · L+Tab+∠ · Enter cierra)`
+              ? `(${draftBuildingPoly.length}v · L+Tab+∠ · ${t('Enter cierra', 'Enter closes')})`
               : buildingDrawMode === 'circle' || buildingDrawMode === 'ring'
-                ? 'Clic centro → Radio (teclea R + Enter)'
-                : 'Clic/arrastra esquina (teclea W+Tab+H+Enter)'}
+                ? t('Clic centro → Radio (teclea R + Enter)', 'Click center → Radius (type R + Enter)')
+                : t('Clic/arrastra esquina (teclea W+Tab+H+Enter)', 'Click/drag corner (type W+Tab+H+Enter)')}
           </span>
         </div>
       )}
 
       {activeTool === 'district' && (
         <div className="absolute top-3 left-1/2 -translate-x-1/2 dark-card px-3 py-1.5 flex flex-wrap items-center gap-2.5 text-[11px] font-mono-tech text-[#EDF0F5] border-t-2 border-t-[#38BDF8]">
-          <span className="text-[#38BDF8] font-bold">DISTRITO:</span>
+          <span className="text-[#38BDF8] font-bold">{t('DISTRITO:', 'DISTRICT:')}</span>
           <div className="flex items-center gap-1 bg-[#0B0D11] p-0.5 border border-[#2A3242]">
             {(
               [
-                ['polygon', '1 Polígono'],
+                ['polygon', t('1 Polígono', '1 Polygon')],
                 ['rect', '2 Rect'],
-                ['circle', '3 Círculo'],
-                ['ellipse', '4 Elipse'],
+                ['circle', t('3 Círculo', '3 Circle')],
+                ['ellipse', t('4 Elipse', '4 Ellipse')],
               ] as Array<[AreaDrawMode, string]>
             ).map(([mId, lbl]) => (
               <button
@@ -6626,7 +6632,7 @@ export const MasterplanCanvas = React.forwardRef<
           </div>
           {(districtDrawMode === 'circle' || districtDrawMode === 'ellipse') && (
             <div className="flex items-center gap-1 border-l border-[#2A3242] pl-2">
-              <span className="text-[#94A0B8] text-[10px]">Lados:</span>
+              <span className="text-[#94A0B8] text-[10px]">{t('Lados:', 'Sides:')}</span>
               {[96, 64, 32, 12, 8, 6].map((sides) => (
                 <button
                   key={sides}
@@ -6644,17 +6650,20 @@ export const MasterplanCanvas = React.forwardRef<
           )}
           <span className="text-[#94A0B8] text-[10px] hidden lg:inline">
             {districtDrawMode === 'polygon'
-              ? `(${draftPoly.length}v · L+Tab+∠ · Ctrl+Z deshace · Enter cierra)`
+              ? `(${draftPoly.length}v · L+Tab+∠ · ${t('Ctrl+Z deshace · Enter cierra', 'Ctrl+Z undo · Enter closes')})`
               : districtDrawMode === 'circle'
-                ? 'Clic centro → Radio (teclea R + Enter)'
-                : 'Clic/arrastra esquina (teclea W+Tab+H+Enter)'}
+                ? t('Clic centro → Radio (teclea R + Enter)', 'Click center → Radius (type R + Enter)')
+                : t('Clic/arrastra esquina (teclea W+Tab+H+Enter)', 'Click/drag corner (type W+Tab+H+Enter)')}
           </span>
         </div>
       )}
 
       {activeTool === 'road' && (
         <div className="absolute top-3 left-1/2 -translate-x-1/2 dark-card px-4 py-1.5 text-[11px] font-mono-tech text-[#EDF0F5] border-t-2 border-t-[#38BDF8]">
-          {`CAMINO (${draftRoad.length} vértices) · Teclea L+Tab+∠ · Ctrl+Z deshace vértice · Enter finaliza`}
+          {t(
+            `CAMINO (${draftRoad.length} vértices) · Teclea L+Tab+∠ · Ctrl+Z deshace vértice · Enter finaliza`,
+            `PATH (${draftRoad.length} vertices) · Type L+Tab+∠ · Ctrl+Z undoes vertex · Enter finishes`,
+          )}
         </div>
       )}
 
@@ -6693,7 +6702,10 @@ export const MasterplanCanvas = React.forwardRef<
           if (denseCount === 0) return null
           return (
             <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-30 dark-card px-3 py-1 text-[10px] font-mono-tech text-[#94A0B8] border-t-2 border-t-[#E5A93C]">
-              Polígono denso ({denseCount} vértices) · Acerca el zoom para editar vértices
+              {t(
+                `Polígono denso (${denseCount} vértices) · Acerca el zoom para editar vértices`,
+                `Dense polygon (${denseCount} vertices) · Zoom in to edit vertices`,
+              )}
             </div>
           )
         })()}
@@ -6701,7 +6713,10 @@ export const MasterplanCanvas = React.forwardRef<
       {/* HUD de Ventana de Selección (AutoCAD 2 clics + capas de distrito) */}
       {marqueeArmed && !marqueeBox && (
         <div className="absolute top-3 left-1/2 -translate-x-1/2 z-40 dark-card px-3.5 py-1.5 text-[11px] font-mono-tech text-[#EDF0F5] border-t-2 border-t-[#38BDF8]">
-          VENTANA DE SELECCIÓN (W): clic en esquina 1 → clic en esquina 2 · Esc cancela
+          {t(
+            'VENTANA DE SELECCIÓN (W): clic en esquina 1 → clic en esquina 2 · Esc cancela',
+            'SELECTION WINDOW (W): click corner 1 → click corner 2 · Esc cancels',
+          )}
         </div>
       )}
 

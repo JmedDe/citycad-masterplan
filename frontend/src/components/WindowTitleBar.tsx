@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Copy, Minus, Square, X } from 'lucide-react'
 import { desktopApi } from '../api/bridge'
+import { useT } from '../i18n/useT'
+import { useEditorStore } from '../store/useEditorStore'
 
 interface WindowTitleBarProps {
   version?: string
@@ -16,6 +18,9 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({
   onRequestCloseApp,
 }) => {
   const [maximized, setMaximized] = useState(false)
+  const locale = useEditorStore((s) => s.locale)
+  const setLocale = useEditorStore((s) => s.setLocale)
+  const t = useT()
 
   const handleToggleMaximize = async () => {
     try {
@@ -56,18 +61,46 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({
             {hasUnsaved && (
               <span
                 className="w-1.5 h-1.5 rounded-full bg-[#E5A93C] shrink-0"
-                title="Hay cambios sin guardar"
+                title={t('Hay cambios sin guardar', 'Unsaved changes')}
               />
             )}
           </>
         )}
       </div>
 
-      {/* Controles nativos brutalistas de ventana */}
+      {/* Selector de idioma ES / EN + Controles nativos brutalistas */}
       <div className="flex items-stretch h-full shrink-0">
+        <div className="flex items-center px-2 mr-1">
+          <div className="flex items-center border border-[#252E40] bg-[#0D1118] overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setLocale('es')}
+              title="Español"
+              className={`px-1.5 py-[2px] text-[9.5px] font-mono-tech font-bold cursor-pointer transition-colors ${
+                locale === 'es'
+                  ? 'bg-[#E5A93C] text-[#0B0D11]'
+                  : 'text-[#647088] hover:text-[#EDF0F5]'
+              }`}
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              onClick={() => setLocale('en')}
+              title="English"
+              className={`px-1.5 py-[2px] text-[9.5px] font-mono-tech font-bold cursor-pointer transition-colors ${
+                locale === 'en'
+                  ? 'bg-[#38BDF8] text-[#0B0D11]'
+                  : 'text-[#647088] hover:text-[#EDF0F5]'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+        </div>
         <button
           type="button"
-          title="Minimizar"
+          title={t('Minimizar', 'Minimize')}
           onClick={() => {
             void desktopApi.windowMinimize()
           }}
@@ -77,7 +110,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({
         </button>
         <button
           type="button"
-          title={maximized ? 'Restaurar' : 'Maximizar'}
+          title={maximized ? t('Restaurar', 'Restore') : t('Maximizar', 'Maximize')}
           onClick={() => {
             void handleToggleMaximize()
           }}
@@ -91,7 +124,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({
         </button>
         <button
           type="button"
-          title="Cerrar"
+          title={t('Cerrar', 'Close')}
           onClick={onRequestCloseApp}
           className="w-11 h-full flex items-center justify-center text-[#94A0B8] hover:text-white hover:bg-[#E11D48] transition-colors cursor-pointer"
         >

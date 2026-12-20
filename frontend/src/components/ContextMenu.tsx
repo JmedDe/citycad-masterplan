@@ -18,6 +18,7 @@ import {
   Wand2,
 } from 'lucide-react'
 import { executeCadCommand } from '../commands/cadCommands'
+import { useT } from '../i18n/useT'
 import { useEditorStore } from '../store/useEditorStore'
 import type { LandscapeType } from '../types/masterplan'
 
@@ -36,6 +37,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
 }) => {
   const [openSub, setOpenSub] = useState<'order' | 'convert' | 'cad' | null>(null)
   const subTimerRef = useRef<number | null>(null)
+  const t = useT()
 
   const clearSubTimer = () => {
     if (subTimerRef.current !== null) {
@@ -168,13 +170,13 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
     target: 'building' | 'district' | 'landscape'
     lType?: LandscapeType
   }> = [
-    { key: 'building', label: 'Edificio / Bloque', target: 'building' },
-    { key: 'plaza', label: 'Plaza urbana (concreto)', target: 'landscape', lType: 'plaza' },
-    { key: 'area_verde', label: 'Área verde / Parque', target: 'landscape', lType: 'area_verde' },
-    { key: 'agua', label: 'Cuerpo de agua', target: 'landscape', lType: 'agua' },
-    { key: 'fuente', label: 'Fuente', target: 'landscape', lType: 'fuente' },
-    { key: 'terreno_estepa', label: 'Terreno natural', target: 'landscape', lType: 'terreno_estepa' },
-    { key: 'district', label: 'Distrito', target: 'district' },
+    { key: 'building', label: t('Edificio / Bloque', 'Building / Block'), target: 'building' },
+    { key: 'plaza', label: t('Plaza urbana (concreto)', 'Urban plaza (concrete)'), target: 'landscape', lType: 'plaza' },
+    { key: 'area_verde', label: t('Área verde / Parque', 'Green area / Park'), target: 'landscape', lType: 'area_verde' },
+    { key: 'agua', label: t('Cuerpo de agua', 'Water body'), target: 'landscape', lType: 'agua' },
+    { key: 'fuente', label: t('Fuente', 'Fountain'), target: 'landscape', lType: 'fuente' },
+    { key: 'terreno_estepa', label: t('Terreno natural', 'Natural terrain'), target: 'landscape', lType: 'terreno_estepa' },
+    { key: 'district', label: t('Distrito', 'District'), target: 'district' },
   ]
   const areaConvertOptions = rawConvertOptions.filter((opt) => {
     if (!selected) return false
@@ -208,60 +210,60 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
         {/* Cabecera contextual */}
         <div className="px-3 py-1.5 border-b border-[#242C3B] text-[10px] font-mono-tech text-[#38BDF8] truncate">
           {selectedItems.length >= 2
-            ? `${selectedItems.length} OBJETOS SELECCIONADOS`
+            ? `${selectedItems.length} ${t('OBJETOS SELECCIONADOS', 'OBJECTS SELECTED')}`
             : isMulti
-              ? `${selectedBuildings.length} BLOQUES SELECCIONADOS`
+              ? `${selectedBuildings.length} ${t('BLOQUES SELECCIONADOS', 'BLOCKS SELECTED')}`
               : selected
                 ? `${selected.id} · ${selected.kind.toUpperCase()}`
-                : 'LIENZO DEL MASTERPLAN'}
+                : t('LIENZO DEL MASTERPLAN', 'MASTERPLAN CANVAS')}
         </div>
 
         {isMulti ? (
           <>
             <button className={itemClass} onClick={() => runAction(startMoveCommand)}>
-              <span className="flex items-center gap-2"><Move className="w-3.5 h-3.5 text-[#38BDF8]" />Mover (punto base)</span>
+              <span className="flex items-center gap-2"><Move className="w-3.5 h-3.5 text-[#38BDF8]" />{t('Mover (punto base)', 'Move (base point)')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">MOVE</span>
             </button>
             <div className="my-1 border-t border-[#232B3A]" />
             <button className={itemClass} onClick={() => runCmd('UNION')}>
-              <span>Unir formas (UNION)</span>
+              <span>{t('Unir formas (UNION)', 'Union shapes (UNION)')}</span>
             </button>
             <button className={itemClass} onClick={() => runCmd('SUBTRACT')}>
-              <span>Restar del base (SUBTRACT)</span>
+              <span>{t('Restar del base (SUBTRACT)', 'Subtract from base (SUBTRACT)')}</span>
             </button>
             <button className={itemClass} onClick={() => runCmd('INTERSECT')}>
-              <span>Intersecar (INTERSECT)</span>
+              <span>{t('Intersecar (INTERSECT)', 'Intersect (INTERSECT)')}</span>
             </button>
             <div className="my-1 border-t border-[#232B3A]" />
             <button
               className={itemClass}
               onClick={() => runAction(() => mirrorBuildings(selectedBuildings, 'x', false))}
             >
-              <span>Espejo horizontal</span>
+              <span>{t('Espejo horizontal', 'Mirror horizontal')}</span>
             </button>
             <button
               className={itemClass}
               onClick={() => runAction(() => mirrorBuildings(selectedBuildings, 'y', false))}
             >
-              <span>Espejo vertical</span>
+              <span>{t('Espejo vertical', 'Mirror vertical')}</span>
             </button>
             <div className="my-1 border-t border-[#232B3A]" />
             <button className={itemClass} onClick={() => runAction(duplicateSelected)}>
-              <span className="flex items-center gap-2"><Copy className="w-3.5 h-3.5 text-[#94A0B8]" />Duplicar grupo</span>
+              <span className="flex items-center gap-2"><Copy className="w-3.5 h-3.5 text-[#94A0B8]" />{t('Duplicar grupo', 'Duplicate group')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">Ctrl+D</span>
             </button>
             <button
               className={`${itemClass} text-[#FDA4AF] hover:bg-[#3A1722]`}
               onClick={() => runAction(deleteSelected)}
             >
-              <span className="flex items-center gap-2"><Trash2 className="w-3.5 h-3.5" />Eliminar grupo</span>
-              <span className="text-[9.5px] font-mono-tech opacity-70">Supr</span>
+              <span className="flex items-center gap-2"><Trash2 className="w-3.5 h-3.5" />{t('Eliminar grupo', 'Delete group')}</span>
+              <span className="text-[9.5px] font-mono-tech opacity-70">{t('Supr', 'Del')}</span>
             </button>
           </>
         ) : selected ? (
           <>
             <button className={itemClass} onClick={() => runAction(startMoveCommand)}>
-              <span className="flex items-center gap-2"><Move className="w-3.5 h-3.5 text-[#38BDF8]" />Mover (punto base)</span>
+              <span className="flex items-center gap-2"><Move className="w-3.5 h-3.5 text-[#38BDF8]" />{t('Mover (punto base)', 'Move (base point)')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">MOVE</span>
             </button>
             <div className="my-1 border-t border-[#232B3A]" />
@@ -277,7 +279,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
               >
                 <span className="flex items-center gap-2">
                   <ArrowUpToLine className="w-3.5 h-3.5 text-[#E5A93C]" />
-                  Ordenar (Z)
+                  {t('Ordenar (Z)', 'Order (Z)')}
                 </span>
                 <ChevronRight className="w-3.5 h-3.5 text-[#647088]" />
               </button>
@@ -289,16 +291,16 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
                 >
                   <div className={subPanelClass}>
                     <button className={itemClass} onClick={() => runAction(() => reorderSelected('front'))}>
-                      <span className="flex items-center gap-1.5"><ArrowUpToLine className="w-3 h-3 text-[#E5A93C]" />Traer al frente</span>
+                      <span className="flex items-center gap-1.5"><ArrowUpToLine className="w-3 h-3 text-[#E5A93C]" />{t('Traer al frente', 'Bring to front')}</span>
                     </button>
                     <button className={itemClass} onClick={() => runAction(() => reorderSelected('forward'))}>
-                      <span>Mover adelante (+1)</span>
+                      <span>{t('Mover adelante (+1)', 'Move forward (+1)')}</span>
                     </button>
                     <button className={itemClass} onClick={() => runAction(() => reorderSelected('backward'))}>
-                      <span>Mover atrás (-1)</span>
+                      <span>{t('Mover atrás (-1)', 'Move backward (-1)')}</span>
                     </button>
                     <button className={itemClass} onClick={() => runAction(() => reorderSelected('back'))}>
-                      <span className="flex items-center gap-1.5"><ArrowDownToLine className="w-3 h-3 text-[#94A0B8]" />Enviar al fondo</span>
+                      <span className="flex items-center gap-1.5"><ArrowDownToLine className="w-3 h-3 text-[#94A0B8]" />{t('Enviar al fondo', 'Send to back')}</span>
                     </button>
                   </div>
                 </div>
@@ -320,7 +322,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
                 >
                   <span className="flex items-center gap-2">
                     <RefreshCw className="w-3.5 h-3.5 text-[#38BDF8]" />
-                    Convertir área a...
+                    {t('Convertir área a...', 'Convert area to...')}
                   </span>
                   <ChevronRight className="w-3.5 h-3.5 text-[#647088]" />
                 </button>
@@ -361,7 +363,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
                 >
                   <span className="flex items-center gap-2">
                     <Wand2 className="w-3.5 h-3.5 text-[#34D399]" />
-                    CAD / Forma
+                    {t('CAD / Forma', 'CAD / Shape')}
                   </span>
                   <ChevronRight className="w-3.5 h-3.5 text-[#647088]" />
                 </button>
@@ -383,20 +385,20 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
                                 )
                               }
                             >
-                              <span>Convertir a polígono</span>
+                              <span>{t('Convertir a polígono', 'Convert to polygon')}</span>
                             </button>
                           )}
                           <button
                             className={itemClass}
                             onClick={() => runAction(() => rotateSelectedBuilding(90))}
                           >
-                            <span>Rotar +90°</span>
+                            <span>{t('Rotar +90°', 'Rotate +90°')}</span>
                           </button>
                           <button
                             className={itemClass}
                             onClick={() => runAction(() => rotateSelectedBuilding(45))}
                           >
-                            <span>Rotar +45°</span>
+                            <span>{t('Rotar +45°', 'Rotate +45°')}</span>
                           </button>
                           <button
                             className={itemClass}
@@ -410,7 +412,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
                               )
                             }
                           >
-                            <span>Espejo H</span>
+                            <span>{t('Espejo H', 'Mirror H')}</span>
                           </button>
                           <button
                             className={itemClass}
@@ -424,18 +426,18 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
                               )
                             }
                           >
-                            <span>Espejo V</span>
+                            <span>{t('Espejo V', 'Mirror V')}</span>
                           </button>
                           <button
                             className={itemClass}
                             onClick={() =>
                               runAction(() => {
                                 const sid = saveBuildingAsStamp(selected.districtId, selected.id)
-                                if (sid) showToast(`Guardado como sello (${sid}).`, 'ok')
+                                if (sid) showToast(t(`Guardado como sello (${sid}).`, `Saved as stamp (${sid}).`), 'ok')
                               })
                             }
                           >
-                            <span>Guardar como sello 1:1</span>
+                            <span>{t('Guardar como sello 1:1', 'Save as 1:1 stamp')}</span>
                           </button>
                           <div className="my-1 border-t border-[#232B3A]" />
                         </>
@@ -446,24 +448,28 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
                           runCmd(selected.kind === 'road' ? 'FILLET 10' : 'FILLET 4')
                         }
                       >
-                        <span>Redondear (Fillet)</span>
+                        <span>{t('Redondear (Fillet)', 'Round (Fillet)')}</span>
                       </button>
                       <button className={itemClass} onClick={() => runCmd('SMOOTH 2')}>
-                        <span>Suavizar (Spline)</span>
+                        <span>{t('Suavizar (Spline)', 'Smooth (Spline)')}</span>
                       </button>
                       <button className={itemClass} onClick={() => runCmd('RECTO')}>
-                        <span>Restaurar recto</span>
+                        <span>{t('Restaurar recto', 'Restore straight')}</span>
                       </button>
                       {selected.kind === 'road' && (
                         <>
                           <button className={itemClass} onClick={() => runCmd('INVERTIR')}>
-                            <span>Invertir sentido</span>
+                            <span>{t('Invertir sentido', 'Reverse direction')}</span>
                           </button>
                           <button
                             className={itemClass}
                             onClick={() => runAction(() => toggleRoadClosed(selected.id))}
                           >
-                            <span>{activeRoad?.cerrado ? 'Abrir circuito' : 'Cerrar circuito'}</span>
+                            <span>
+                              {activeRoad?.cerrado
+                                ? t('Abrir circuito', 'Open loop')
+                                : t('Cerrar circuito', 'Close loop')}
+                            </span>
                           </button>
                         </>
                       )}
@@ -476,65 +482,65 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
             <div className="my-1 border-t border-[#232B3A]" />
 
             <button className={itemClass} onClick={() => runAction(duplicateSelected)}>
-              <span className="flex items-center gap-2"><Copy className="w-3.5 h-3.5 text-[#94A0B8]" />Duplicar</span>
+              <span className="flex items-center gap-2"><Copy className="w-3.5 h-3.5 text-[#94A0B8]" />{t('Duplicar', 'Duplicate')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">Ctrl+D</span>
             </button>
             <button className={itemClass} onClick={() => runAction(() => openQuickCmd(''))}>
-              <span className="flex items-center gap-2"><Terminal className="w-3.5 h-3.5 text-[#E5A93C]" />Comandos...</span>
+              <span className="flex items-center gap-2"><Terminal className="w-3.5 h-3.5 text-[#E5A93C]" />{t('Comandos...', 'Commands...')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">Enter</span>
             </button>
             <button
               className={`${itemClass} text-[#FDA4AF] hover:bg-[#3A1722]`}
               onClick={() => runAction(deleteSelected)}
             >
-              <span className="flex items-center gap-2"><Trash2 className="w-3.5 h-3.5" />Eliminar</span>
-              <span className="text-[9.5px] font-mono-tech opacity-70">Supr</span>
+              <span className="flex items-center gap-2"><Trash2 className="w-3.5 h-3.5" />{t('Eliminar', 'Delete')}</span>
+              <span className="text-[9.5px] font-mono-tech opacity-70">{t('Supr', 'Del')}</span>
             </button>
           </>
         ) : (
           <>
             <button className={itemClass} onClick={() => runAction(requestFitAll)}>
-              <span className="flex items-center gap-2"><Maximize2 className="w-3.5 h-3.5 text-[#94A0B8]" />Encajar mapa</span>
+              <span className="flex items-center gap-2"><Maximize2 className="w-3.5 h-3.5 text-[#94A0B8]" />{t('Encajar mapa', 'Fit map')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">F</span>
             </button>
             <button className={itemClass} onClick={() => runAction(toggleStampsWindow)}>
-              <span className="flex items-center gap-2"><Stamp className="w-3.5 h-3.5 text-[#F0BA52]" />Catálogo de Sellos</span>
+              <span className="flex items-center gap-2"><Stamp className="w-3.5 h-3.5 text-[#F0BA52]" />{t('Catálogo de Sellos', 'Stamp Catalog')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">K</span>
             </button>
             <button className={itemClass} onClick={() => runAction(() => setOsnapModalOpen(true))}>
-              <span className="flex items-center gap-2"><Crosshair className="w-3.5 h-3.5 text-[#34D399]" />Ajustes OSNAP</span>
+              <span className="flex items-center gap-2"><Crosshair className="w-3.5 h-3.5 text-[#34D399]" />{t('Ajustes OSNAP', 'OSNAP Settings')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">F3</span>
             </button>
             <button className={itemClass} onClick={() => runAction(() => toggleLayerVisibility('labels'))}>
-              <span className="flex items-center gap-2"><Eye className="w-3.5 h-3.5 text-[#38BDF8]" />{layerVisibility.labels ? 'Ocultar etiquetas' : 'Mostrar etiquetas'}</span>
+              <span className="flex items-center gap-2"><Eye className="w-3.5 h-3.5 text-[#38BDF8]" />{layerVisibility.labels ? t('Ocultar etiquetas', 'Hide labels') : t('Mostrar etiquetas', 'Show labels')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">T</span>
             </button>
             <button className={itemClass} onClick={() => runAction(toggleXrayMode)}>
-              <span className="flex items-center gap-2"><Layers className="w-3.5 h-3.5 text-[#E5A93C]" />{xrayMode ? 'Desactivar Rayos X' : 'Modo Rayos X'}</span>
+              <span className="flex items-center gap-2"><Layers className="w-3.5 h-3.5 text-[#E5A93C]" />{xrayMode ? t('Desactivar Rayos X', 'Disable X-Ray') : t('Modo Rayos X', 'X-Ray Mode')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">Alt+X</span>
             </button>
             <button className={itemClass} onClick={() => runAction(toggleTopoEdit)}>
               <span className="flex items-center gap-2">
                 <Crosshair className={`w-3.5 h-3.5 ${topoEditEnabled ? 'text-[#38BDF8]' : 'text-[#647088]'}`} />
-                {topoEditEnabled ? 'Edición Topológica: ON' : 'Edición Topológica: OFF'}
+                {topoEditEnabled ? t('Edición Topológica: ON', 'Topological Edit: ON') : t('Edición Topológica: OFF', 'Topological Edit: OFF')}
               </span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">TOPO</span>
             </button>
             <button className={itemClass} onClick={() => runAction(() => toggleLayersWindow())}>
-              <span className="flex items-center gap-2"><Layers className="w-3.5 h-3.5 text-[#94A0B8]" />Capas y Calco CAD</span>
+              <span className="flex items-center gap-2"><Layers className="w-3.5 h-3.5 text-[#94A0B8]" />{t('Capas y Calco CAD', 'Layers & CAD Underlay')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">L</span>
             </button>
             <button className={itemClass} onClick={() => runAction(() => openQuickCmd(''))}>
-              <span className="flex items-center gap-2"><Terminal className="w-3.5 h-3.5 text-[#E5A93C]" />Comandos...</span>
+              <span className="flex items-center gap-2"><Terminal className="w-3.5 h-3.5 text-[#E5A93C]" />{t('Comandos...', 'Commands...')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">/</span>
             </button>
             <div className="my-1 border-t border-[#232B3A]" />
             <button className={itemClass} onClick={() => runAction(undo)}>
-              <span className="flex items-center gap-2"><Undo2 className="w-3.5 h-3.5 text-[#94A0B8]" />Deshacer</span>
+              <span className="flex items-center gap-2"><Undo2 className="w-3.5 h-3.5 text-[#94A0B8]" />{t('Deshacer', 'Undo')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">Ctrl+Z</span>
             </button>
             <button className={itemClass} onClick={() => runAction(redo)}>
-              <span className="flex items-center gap-2"><Redo2 className="w-3.5 h-3.5 text-[#94A0B8]" />Rehacer</span>
+              <span className="flex items-center gap-2"><Redo2 className="w-3.5 h-3.5 text-[#94A0B8]" />{t('Rehacer', 'Redo')}</span>
               <span className="text-[9.5px] font-mono-tech text-[#647088]">Ctrl+Y</span>
             </button>
           </>

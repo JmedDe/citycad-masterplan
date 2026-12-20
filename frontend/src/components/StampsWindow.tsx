@@ -9,6 +9,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
+import { useT } from '../i18n/useT'
 import { useEditorStore } from '../store/useEditorStore'
 import type { BuildingShape, BuildingStamp } from '../types/masterplan'
 import { NeoButton, NeoInput, NeoSelect } from './ui/NeoPrimitives'
@@ -25,6 +26,7 @@ export const StampsWindow: React.FC = () => {
   const deleteStamp = useEditorStore((s) => s.deleteStamp)
   const loadCityCadPresetStamps = useEditorStore((s) => s.loadCityCadPresetStamps)
   const showToast = useEditorStore((s) => s.showToast)
+  const t = useT()
 
   const [pos, setPos] = useState({ x: 256, y: 78 })
   const dragRef = useRef<{ sx: number; sy: number; ox: number; oy: number } | null>(null)
@@ -170,7 +172,7 @@ export const StampsWindow: React.FC = () => {
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EDF0F5]">
           <GripHorizontal className="w-3.5 h-3.5 text-[#647088]" />
           <Stamp className="w-3.5 h-3.5 text-[#F0BA52]" />
-          <span>Catálogo de Sellos (1:1 m)</span>
+          <span>{t('Catálogo de Sellos (1:1 m)', 'Stamp Catalog (1:1 m)')}</span>
         </div>
         <button
           onClick={() => setOpen(false)}
@@ -188,7 +190,7 @@ export const StampsWindow: React.FC = () => {
             <NeoInput
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar sello o Blueprint..."
+              placeholder={t('Buscar sello o asset...', 'Search stamp or asset...')}
               className="pl-7 text-[11px]"
             />
           </div>
@@ -196,10 +198,10 @@ export const StampsWindow: React.FC = () => {
             size="sm"
             variant="secondary"
             onClick={() => setShowCreateForm((v) => !v)}
-            title="Crear sello manual"
+            title={t('Crear sello manual', 'Create manual stamp')}
           >
             <Plus className="w-3.5 h-3.5" />
-            Nuevo
+            {t('Nuevo', 'New')}
           </NeoButton>
         </div>
 

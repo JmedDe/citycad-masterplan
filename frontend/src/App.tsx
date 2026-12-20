@@ -18,6 +18,7 @@ import { StatusBar } from './components/StatusBar'
 import { TopBar } from './components/TopBar'
 import { WelcomeScreen } from './components/WelcomeScreen'
 import { WindowTitleBar } from './components/WindowTitleBar'
+import { useT } from './i18n/useT'
 import { useEditorStore } from './store/useEditorStore'
 import type { AppInfo } from './types/masterplan'
 
@@ -65,6 +66,7 @@ export function App() {
   const requestFitAll = useEditorStore((s) => s.requestFitAll)
   const undo = useEditorStore((s) => s.undo)
   const redo = useEditorStore((s) => s.redo)
+  const t = useT()
 
   const refreshAppInfo = useCallback(async () => {
     try {
@@ -375,10 +377,17 @@ export function App() {
           <div className="w-[440px] max-w-[94vw] dark-card border border-[#3B465C] border-t-2 border-t-[#F43F5E] shadow-[0_24px_64px_rgba(0,0,0,0.9)] p-5 space-y-4">
             <div className="space-y-1.5">
               <h2 className="text-sm font-bold text-[#EDF0F5]">
-                ¿Guardar cambios antes de salir?
+                {t('¿Guardar cambios antes de salir?', 'Save changes before exiting?')}
               </h2>
               <p className="text-xs text-[#94A0B8] leading-relaxed">
-                Tienes <b className="text-[#FDA4AF]">{dirtyModules.length} módulo(s)</b> con cambios sin guardar en este proyecto. Si sales ahora sin guardar, perderás esas modificaciones.
+                {t('Tienes', 'You have')}{' '}
+                <b className="text-[#FDA4AF]">
+                  {dirtyModules.length} {t('módulo(s)', 'module(s)')}
+                </b>{' '}
+                {t(
+                  'con cambios sin guardar en este proyecto. Si sales ahora sin guardar, perderás esas modificaciones.',
+                  'with unsaved changes in this project. Exiting without saving will discard those edits.',
+                )}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
@@ -388,7 +397,7 @@ export function App() {
                 onClick={() => setClosePromptMode(null)}
                 className="px-3 py-1.5 text-xs font-semibold bg-[#161B24] hover:bg-[#1F2736] border border-[#2A3242] text-[#EDF0F5] cursor-pointer"
               >
-                Cancelar
+                {t('Cancelar', 'Cancel')}
               </button>
               <button
                 type="button"
@@ -404,7 +413,7 @@ export function App() {
                 }}
                 className="px-3 py-1.5 text-xs font-semibold bg-[#3D1520] hover:bg-[#521C2A] border border-[#F43F5E]/70 text-[#FDA4AF] cursor-pointer"
               >
-                Salir sin guardar
+                {t('Salir sin guardar', 'Exit without saving')}
               </button>
               <button
                 type="button"
@@ -423,7 +432,7 @@ export function App() {
                 }}
                 className="px-3 py-1.5 text-xs font-bold bg-[#34D399] hover:bg-[#6EE7B7] border border-[#6EE7B7] text-[#0B0D11] cursor-pointer"
               >
-                Guardar y salir
+                {t('Guardar y salir', 'Save and exit')}
               </button>
             </div>
           </div>

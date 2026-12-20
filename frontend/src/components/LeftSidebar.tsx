@@ -18,27 +18,30 @@ import {
   Stamp,
   Trees,
 } from 'lucide-react'
+import { useT } from '../i18n/useT'
 import { useEditorStore } from '../store/useEditorStore'
 import type { EditorTool, SnapOptions } from '../types/masterplan'
 import { NeoButton } from './ui/NeoPrimitives'
 
 const TOOLS: Array<{
   id: EditorTool
-  label: string
+  labelEs: string
+  labelEn: string
   shortcut: string
   icon: React.ReactNode
 }> = [
-  { id: 'select', label: 'Seleccionar', shortcut: 'V', icon: <MousePointer2 className="w-3.5 h-3.5" /> },
-  { id: 'pan', label: 'Mover vista', shortcut: 'H', icon: <Hand className="w-3.5 h-3.5" /> },
-  { id: 'district', label: 'Distrito', shortcut: 'D', icon: <Pentagon className="w-3.5 h-3.5" /> },
-  { id: 'building', label: 'Edificio', shortcut: 'B', icon: <Building2 className="w-3.5 h-3.5" /> },
-  { id: 'road', label: 'Camino', shortcut: 'R', icon: <Route className="w-3.5 h-3.5" /> },
-  { id: 'landscape', label: 'Entorno / Agua', shortcut: 'G', icon: <Trees className="w-3.5 h-3.5" /> },
-  { id: 'poi', label: 'Hito / POI', shortcut: 'P', icon: <MapPin className="w-3.5 h-3.5" /> },
-  { id: 'ruler', label: 'Regla', shortcut: 'M', icon: <Ruler className="w-3.5 h-3.5" /> },
+  { id: 'select', labelEs: 'Seleccionar', labelEn: 'Select', shortcut: 'V', icon: <MousePointer2 className="w-3.5 h-3.5" /> },
+  { id: 'pan', labelEs: 'Mover vista', labelEn: 'Pan View', shortcut: 'H', icon: <Hand className="w-3.5 h-3.5" /> },
+  { id: 'district', labelEs: 'Distrito', labelEn: 'District', shortcut: 'D', icon: <Pentagon className="w-3.5 h-3.5" /> },
+  { id: 'building', labelEs: 'Edificio', labelEn: 'Building', shortcut: 'B', icon: <Building2 className="w-3.5 h-3.5" /> },
+  { id: 'road', labelEs: 'Camino', labelEn: 'Path / Road', shortcut: 'R', icon: <Route className="w-3.5 h-3.5" /> },
+  { id: 'landscape', labelEs: 'Entorno / Agua', labelEn: 'Landscape / Water', shortcut: 'G', icon: <Trees className="w-3.5 h-3.5" /> },
+  { id: 'poi', labelEs: 'Hito / POI', labelEn: 'Landmark / POI', shortcut: 'P', icon: <MapPin className="w-3.5 h-3.5" /> },
+  { id: 'ruler', labelEs: 'Regla', labelEn: 'Ruler', shortcut: 'M', icon: <Ruler className="w-3.5 h-3.5" /> },
 ]
 
 export const LeftSidebar: React.FC = () => {
+  const t = useT()
   const activeTool = useEditorStore((s) => s.activeTool)
   const setActiveTool = useEditorStore((s) => s.setActiveTool)
   const snapEnabled = useEditorStore((s) => s.snapEnabled)
@@ -90,35 +93,35 @@ export const LeftSidebar: React.FC = () => {
         {/* Herramientas */}
         <div className="p-3 border-b border-[#232B3A]">
           <div className="text-[10px] font-bold uppercase tracking-[0.14em] mb-2 text-[#647088]">
-            Herramientas CAD
+            {t('Herramientas CAD', 'CAD Tools')}
           </div>
           <div className="grid grid-cols-1 gap-1.5">
-            {TOOLS.map((t) => (
+            {TOOLS.map((tool) => (
               <NeoButton
-                key={t.id}
+                key={tool.id}
                 size="sm"
                 variant="secondary"
-                active={activeTool === t.id}
+                active={activeTool === tool.id}
                 className="justify-between px-2.5"
-                onClick={() => setActiveTool(t.id)}
+                onClick={() => setActiveTool(tool.id)}
               >
                 <span className="flex items-center gap-2 truncate">
-                  {t.icon}
-                  <span className="truncate">{t.label}</span>
+                  {tool.icon}
+                  <span className="truncate">{t(tool.labelEs, tool.labelEn)}</span>
                 </span>
-                <span className="text-[10px] font-mono-tech opacity-60">{t.shortcut}</span>
+                <span className="text-[10px] font-mono-tech opacity-60">{tool.shortcut}</span>
               </NeoButton>
             ))}
             <NeoButton
               size="sm"
               variant="ghost"
               className="justify-between px-2.5"
-              title="Encajar mapa completo (F)"
+              title={t('Encajar mapa completo (F)', 'Fit whole map (F)')}
               onClick={requestFitAll}
             >
               <span className="flex items-center gap-2">
                 <Maximize2 className="w-3.5 h-3.5" />
-                Encajar mapa
+                {t('Encajar mapa', 'Fit map')}
               </span>
               <span className="text-[10px] font-mono-tech opacity-60">F</span>
             </NeoButton>
@@ -128,7 +131,7 @@ export const LeftSidebar: React.FC = () => {
         {/* Precisión */}
         <div className="p-3 border-b border-[#232B3A] space-y-2.5">
           <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#647088]">
-            Precisión
+            {t('Precisión', 'Precision')}
           </div>
 
           <div className="flex items-center justify-between gap-1">
@@ -136,7 +139,7 @@ export const LeftSidebar: React.FC = () => {
               size="sm"
               variant={snapEnabled ? 'primary' : 'ghost'}
               onClick={() => setSnapEnabled(!snapEnabled)}
-              title="Activar/desactivar ajuste Snap / OSNAP (F3)"
+              title={t('Activar/desactivar ajuste Snap / OSNAP (F3)', 'Toggle Snap / OSNAP (F3)')}
               className="px-2"
             >
               <Magnet className="w-3.5 h-3.5" />
@@ -165,9 +168,9 @@ export const LeftSidebar: React.FC = () => {
           <div className="grid grid-cols-4 gap-1">
             {(
               [
-                ['grid', 'Grilla', '#E5A93C'],
-                ['vertex', 'Fin', '#34D399'],
-                ['midpoint', 'Med', '#38BDF8'],
+                ['grid', t('Grilla', 'Grid'), '#E5A93C'],
+                ['vertex', t('Fin', 'End'), '#34D399'],
+                ['midpoint', t('Med', 'Mid'), '#38BDF8'],
                 ['intersection', 'Int', '#34D399'],
               ] as Array<[keyof SnapOptions, string, string]>
             ).map(([key, label, color]) => {
@@ -176,7 +179,7 @@ export const LeftSidebar: React.FC = () => {
                 <button
                   key={key}
                   onClick={() => toggleSnapOption(key)}
-                  title={`Snap a ${label}`}
+                  title={t(`Snap a ${label}`, `Snap to ${label}`)}
                   style={
                     active
                       ? { borderColor: color, color }
@@ -200,11 +203,11 @@ export const LeftSidebar: React.FC = () => {
               variant="secondary"
               className="justify-between px-2"
               onClick={() => setOsnapModalOpen(true)}
-              title="Configurar todos los modos OSNAP de AutoCAD"
+              title={t('Configurar todos los modos OSNAP de AutoCAD', 'Configure all OSNAP modes')}
             >
               <span className="flex items-center gap-1.5 text-[11px]">
                 <Crosshair className="w-3.5 h-3.5 text-[#34D399]" />
-                Ajustes OSNAP
+                {t('Ajustes OSNAP', 'OSNAP Settings')}
               </span>
               <span className="text-[10px] font-mono-tech text-[#34D399]">
                 {activeOsnapCount}/13
@@ -227,11 +230,11 @@ export const LeftSidebar: React.FC = () => {
             variant={orthoEnabled ? 'cyan' : 'ghost'}
             className="w-full justify-between"
             onClick={toggleOrtho}
-            title="Bloqueo ortogonal 90° (F8) — también puedes mantener Shift al dibujar"
+            title={t('Bloqueo ortogonal 90° (F8) — también puedes mantener Shift al dibujar', 'Orthogonal 90° lock (F8) — or hold Shift while drawing')}
           >
             <span className="flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
-              Modo Orto (90°)
+              {t('Modo Orto (90°)', 'Ortho Mode (90°)')}
             </span>
             <span className="text-[10px] font-mono-tech">F8</span>
           </NeoButton>
@@ -240,7 +243,7 @@ export const LeftSidebar: React.FC = () => {
         {/* Accesos directos al Gestor Flotante */}
         <div className="p-3 space-y-1.5">
           <div className="text-[10px] font-bold uppercase tracking-[0.14em] mb-2 text-[#647088]">
-            Gestor de Escena (L)
+            {t('Gestor de Escena (L)', 'Scene Manager (L)')}
           </div>
 
           <NeoButton
@@ -252,7 +255,7 @@ export const LeftSidebar: React.FC = () => {
           >
             <span className="flex items-center gap-2">
               <Layers className="w-3.5 h-3.5" />
-              Capas y candados
+              {t('Capas y candados', 'Layers & locks')}
             </span>
             <span className="text-[10px] font-mono-tech opacity-60">L</span>
           </NeoButton>
@@ -266,7 +269,7 @@ export const LeftSidebar: React.FC = () => {
           >
             <span className="flex items-center gap-2">
               <FolderTree className="w-3.5 h-3.5" />
-              Árbol del mapa
+              {t('Árbol del mapa', 'Map tree')}
             </span>
             <span className="text-[10px] font-mono-tech opacity-60">
               {districts.length}D
@@ -282,7 +285,7 @@ export const LeftSidebar: React.FC = () => {
           >
             <span className="flex items-center gap-2">
               <ImageIcon className="w-3.5 h-3.5" />
-              Ambientación 2D
+              {t('Ambientación 2D', '2D Atmosphere')}
             </span>
           </NeoButton>
 
@@ -295,7 +298,7 @@ export const LeftSidebar: React.FC = () => {
           >
             <span className="flex items-center gap-2">
               <Stamp className="w-3.5 h-3.5 text-[#F0BA52]" />
-              Sellos (1:1 m)
+              {t('Sellos (1:1 m)', 'Stamps (1:1 m)')}
             </span>
             <span className="text-[10px] font-mono-tech opacity-60">
               {stamps.sellos.length} · K
@@ -310,7 +313,7 @@ export const LeftSidebar: React.FC = () => {
           >
             <span className="flex items-center gap-2">
               <FileCode2 className="w-3.5 h-3.5 text-[#38BDF8]" />
-              Importar DXF / Calco
+              {t('Importar DXF / Calco', 'Import DXF / Underlay')}
             </span>
           </NeoButton>
         </div>
@@ -318,11 +321,11 @@ export const LeftSidebar: React.FC = () => {
 
       {/* Resumen limpio al pie */}
       <div className="p-3 border-t border-[#232B3A] bg-[#0E1117] text-[10px] font-mono-tech text-[#647088] grid grid-cols-2 gap-y-1">
-        <span>Distritos: <b className="text-[#EDF0F5]">{districts.length}</b></span>
-        <span>Bloques: <b className="text-[#EDF0F5]">{totalBuildings}</b></span>
-        <span>Caminos: <b className="text-[#EDF0F5]">{roads.caminos.length}</b></span>
-        <span>Entorno: <b className="text-[#34D399]">{landscape.zonas.length}</b></span>
-        <span>Hitos: <b className="text-[#EDF0F5]">{events.pois.length}</b></span>
+        <span>{t('Distritos', 'Districts')}: <b className="text-[#EDF0F5]">{districts.length}</b></span>
+        <span>{t('Bloques', 'Blocks')}: <b className="text-[#EDF0F5]">{totalBuildings}</b></span>
+        <span>{t('Caminos', 'Paths')}: <b className="text-[#EDF0F5]">{roads.caminos.length}</b></span>
+        <span>{t('Entorno', 'Landscape')}: <b className="text-[#34D399]">{landscape.zonas.length}</b></span>
+        <span>{t('Hitos', 'POIs')}: <b className="text-[#EDF0F5]">{events.pois.length}</b></span>
       </div>
     </aside>
   )

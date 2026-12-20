@@ -8,6 +8,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { desktopApi } from '../api/bridge'
+import { useT } from '../i18n/useT'
 import { useEditorStore } from '../store/useEditorStore'
 import type { AppInfo } from '../types/masterplan'
 import { NeoBadge, NeoButton, NeoCard, NeoInput } from './ui/NeoPrimitives'
@@ -22,11 +23,12 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   onRefreshInfo,
 }) => {
   const loadProjectData = useEditorStore((s) => s.loadProjectData)
+  const t = useT()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [showCreateModal, setShowCreateModal] = useState(false)
 
-  const [newName, setNewName] = useState('Nuevo Masterplan')
+  const [newName, setNewName] = useState('Masterplan')
   const [newDesc, setNewDesc] = useState('')
   const [newFolder, setNewFolder] = useState('')
   const [mapWidth, setMapWidth] = useState(1000)
@@ -142,15 +144,17 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 CityCad Masterplan
               </h1>
               <p className="text-xs md:text-sm text-[#A5B1C7] mt-1.5 max-w-2xl leading-relaxed">
-                Alternativa creativa a CAD para diseñar mapas, distritos y mundos de videojuegos en metros reales.
-                Precisión de cursor, skins arquitectónicas y exportación modular lista para motores 3D e IA.
+                {t(
+                  'Alternativa creativa a CAD para diseñar mapas, distritos y mundos de videojuegos en metros reales. Precisión de cursor, skins arquitectónicas y exportación modular lista para motores 3D e IA.',
+                  'A creative CAD alternative for designing game maps, districts, and worlds in real meters. Cursor precision, procedural skins, and modular exports ready for 3D engines and AI.',
+                )}
               </p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <NeoButton variant="primary" size="lg" disabled={busy} onClick={handleQuickDemo}>
               <Rocket className="w-4 h-4" />
-              Proyecto demo de prueba
+              {t('Proyecto demo de prueba', 'Try demo project')}
             </NeoButton>
             <NeoButton
               variant="secondary"
@@ -159,11 +163,11 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               onClick={() => setShowCreateModal(true)}
             >
               <Plus className="w-4 h-4" />
-              Crear proyecto...
+              {t('Crear proyecto...', 'New project...')}
             </NeoButton>
             <NeoButton variant="cyan" size="lg" disabled={busy} onClick={handleOpenFolder}>
               <FolderOpen className="w-4 h-4" />
-              Abrir carpeta
+              {t('Abrir carpeta', 'Open folder')}
             </NeoButton>
           </div>
         </div>
@@ -178,16 +182,19 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           {/* Proyectos recientes */}
           <NeoCard
             className="md:col-span-2 bg-[#0E1117]/88 backdrop-blur-md"
-            title="Proyectos recientes"
+            title={t('Proyectos recientes', 'Recent projects')}
             badge={<NeoBadge color="#232A38">{appInfo?.recent_projects.length || 0}</NeoBadge>}
           >
             {!appInfo || appInfo.recent_projects.length === 0 ? (
               <div className="py-10 text-center space-y-3">
                 <Layers className="w-9 h-9 mx-auto text-[#647088]" />
                 <p className="text-xs text-[#94A0B8] max-w-md mx-auto leading-relaxed">
-                  Sin proyectos recientes todavía. Pulsa{' '}
-                  <b className="text-[#E5A93C]">Proyecto demo de prueba</b> para explorar la
-                  herramienta sin modificar ningún archivo externo.
+                  {t('Sin proyectos recientes todavía. Pulsa', 'No recent projects yet. Click')}{' '}
+                  <b className="text-[#E5A93C]">{t('Proyecto demo de prueba', 'Try demo project')}</b>{' '}
+                  {t(
+                    'para explorar la herramienta sin modificar ningún archivo externo.',
+                    'to explore the tool without touching any external files.',
+                  )}
                 </p>
               </div>
             ) : (
@@ -202,7 +209,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                         <span className="font-semibold text-sm text-[#EDF0F5] truncate">
                           {rp.name}
                         </span>
-                        {!rp.exists && <NeoBadge color="#F43F5E">NO ENCONTRADO</NeoBadge>}
+                        {!rp.exists && (
+                          <NeoBadge color="#F43F5E">{t('NO ENCONTRADO', 'NOT FOUND')}</NeoBadge>
+                        )}
                       </div>
                       <div className="text-[11px] font-mono-tech text-[#647088] truncate mt-0.5">
                         {rp.path}
@@ -215,12 +224,12 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                         disabled={!rp.exists || busy}
                         onClick={() => handleOpenRecent(rp.path)}
                       >
-                        Abrir
+                        {t('Abrir', 'Open')}
                       </NeoButton>
                       <NeoButton
                         size="sm"
                         variant="ghost"
-                        title="Quitar de recientes"
+                        title={t('Quitar de recientes', 'Remove from recents')}
                         onClick={async () => {
                           await desktopApi.removeRecentProject(rp.path)
                           await onRefreshInfo()
@@ -238,27 +247,34 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           {/* Principios del sistema */}
           <NeoCard
             className="bg-[#0E1117]/88 backdrop-blur-md"
-            title="Arquitectura Programa ≠ Datos"
+            title={t('Arquitectura Programa ≠ Datos', 'Program ≠ Data Architecture')}
             badge={<Compass className="w-4 h-4 text-[#E5A93C]" />}
           >
             <ul className="space-y-2 text-xs leading-relaxed text-[#B4BED1]">
               <li className="p-2.5 bg-[#0B0F16]/85 border border-[#232B3A]">
-                <b className="text-[#EDF0F5]">1. Datos modulares:</b> cada distrito guarda su propio{' '}
+                <b className="text-[#EDF0F5]">{t('1. Datos modulares:', '1. Modular data:')}</b>{' '}
+                {t('cada distrito guarda su propio', 'each district stores its own')}{' '}
                 <code className="text-[#E5A93C]">meta.json</code>,{' '}
-                <code className="text-[#E5A93C]">geometria.json</code> y{' '}
+                <code className="text-[#E5A93C]">geometria.json</code> {t('y', 'and')}{' '}
                 <code className="text-[#E5A93C]">notas.md</code>.
               </li>
               <li className="p-2.5 bg-[#0E1117] border border-[#232B3A]">
-                <b className="text-[#EDF0F5]">2. Guardado incremental:</b> solo escribe los archivos editados y sincroniza{' '}
+                <b className="text-[#EDF0F5]">{t('2. Guardado incremental:', '2. Incremental save:')}</b>{' '}
+                {t('solo escribe los archivos editados y sincroniza', 'only writes edited files and syncs')}{' '}
                 <code className="text-[#38BDF8]">index.json</code>.
               </li>
               <li className="p-2.5 bg-[#0E1117] border border-[#232B3A]">
-                <b className="text-[#EDF0F5]">3. Precisión CAD:</b> cotas dinámicas junto al cursor, Orto{' '}
-                <code className="text-[#34D399]">F8</code> y barra de comandos{' '}
+                <b className="text-[#EDF0F5]">{t('3. Precisión CAD:', '3. CAD precision:')}</b>{' '}
+                {t('cotas dinámicas junto al cursor, Orto', 'dynamic cursor dimensions, Ortho')}{' '}
+                <code className="text-[#34D399]">F8</code> {t('y barra de comandos', 'and command bar')}{' '}
                 <code className="text-[#34D399]">/</code>.
               </li>
               <li className="p-2.5 bg-[#0E1117] border border-[#232B3A]">
-                <b className="text-[#EDF0F5]">4. Ambientación 2D:</b> fondos topográficos e íconos arquitectónicos exportables para IA.
+                <b className="text-[#EDF0F5]">{t('4. Ambientación 2D:', '4. 2D Atmosphere:')}</b>{' '}
+                {t(
+                  'fondos topográficos e íconos arquitectónicos exportables para IA.',
+                  'topographic backdrops and architectural icons exportable for AI.',
+                )}
               </li>
             </ul>
           </NeoCard>
@@ -271,7 +287,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-4">
           <NeoCard
             className="max-w-lg w-full"
-            title="Crear nuevo proyecto Masterplan"
+            title={t('Crear nuevo proyecto Masterplan', 'Create new Masterplan project')}
             badge={
               <button
                 className="text-xs font-bold px-2 py-0.5 border border-[#F43F5E]/60 bg-[#3D1520] text-[#FDA4AF] cursor-pointer"
@@ -284,7 +300,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <form className="space-y-3" onSubmit={handleCreateSubmit}>
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1">
-                  Nombre del proyecto
+                  {t('Nombre del proyecto', 'Project name')}
                 </label>
                 <NeoInput
                   value={newName}
@@ -295,27 +311,27 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1">
-                  Descripción corta
+                  {t('Descripción corta', 'Short description')}
                 </label>
                 <NeoInput
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
-                  placeholder="Ej. Masterplan Urbano 1×1 km"
+                  placeholder={t('Ej. Masterplan Urbano 1×1 km', 'e.g. Urban Masterplan 1×1 km')}
                 />
               </div>
 
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1">
-                  Carpeta destino (vacía o nueva)
+                  {t('Carpeta destino (vacía o nueva)', 'Destination folder (empty or new)')}
                 </label>
                 <div className="flex gap-2">
                   <NeoInput
                     value={newFolder}
                     onChange={(e) => setNewFolder(e.target.value)}
-                    placeholder="D:\Ruta\MiProyecto\Masterplan"
+                    placeholder="D:\Path\MyProject\Masterplan"
                   />
                   <NeoButton type="button" variant="cyan" onClick={handlePickNewFolder}>
-                    Elegir...
+                    {t('Elegir...', 'Browse...')}
                   </NeoButton>
                 </div>
               </div>
@@ -323,7 +339,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1">
-                    Ancho total (m)
+                    {t('Ancho total (m)', 'Total width (m)')}
                   </label>
                   <NeoInput
                     type="number"
@@ -335,7 +351,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1">
-                    Alto total (m)
+                    {t('Alto total (m)', 'Total height (m)')}
                   </label>
                   <NeoInput
                     type="number"
@@ -353,7 +369,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   checked={withDemo}
                   onChange={(e) => setWithDemo(e.target.checked)}
                 />
-                Precargar distritos, bloques y caminos de ejemplo
+                {t(
+                  'Precargar distritos, bloques y caminos de ejemplo',
+                  'Preload sample districts, blocks, and paths',
+                )}
               </label>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-[#2A3242]">
@@ -362,10 +381,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   variant="ghost"
                   onClick={() => setShowCreateModal(false)}
                 >
-                  Cancelar
+                  {t('Cancelar', 'Cancel')}
                 </NeoButton>
                 <NeoButton type="submit" variant="primary" disabled={busy}>
-                  Crear y abrir
+                  {t('Crear y abrir', 'Create and open')}
                 </NeoButton>
               </div>
             </form>

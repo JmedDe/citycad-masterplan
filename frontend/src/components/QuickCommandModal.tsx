@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Command, X } from 'lucide-react'
 import { executeCadCommand, getMatchingCommands } from '../commands/cadCommands'
+import { useT } from '../i18n/useT'
 import { useEditorStore } from '../store/useEditorStore'
 
 interface QuickCommandModalProps {
@@ -17,6 +18,7 @@ export const QuickCommandModal: React.FC<QuickCommandModalProps> = ({
   const closeQuickCmd = useEditorStore((s) => s.closeQuickCmd)
   const selected = useEditorStore((s) => s.selected)
   const selectedBuildings = useEditorStore((s) => s.selectedBuildings)
+  const t = useT()
 
   const [query, setQuery] = useState('')
   const [highlightIdx, setHighlightIdx] = useState(0)
@@ -49,15 +51,15 @@ export const QuickCommandModal: React.FC<QuickCommandModalProps> = ({
 
   const contextLabel =
     selectedBuildings.length >= 2
-      ? `${selectedBuildings.length} BLOQUES`
+      ? `${selectedBuildings.length} ${t('BLOQUES', 'BLOCKS')}`
       : selected?.kind === 'building'
-        ? `${selected.id} · Edificio`
+        ? `${selected.id} · ${t('Edificio', 'Building')}`
         : selected?.kind === 'road'
-          ? `${selected.id} · Camino`
+          ? `${selected.id} · ${t('Camino', 'Path')}`
           : selected?.kind === 'district'
-            ? `${selected.id} · Distrito`
+            ? `${selected.id} · ${t('Distrito', 'District')}`
             : selected?.kind === 'landscape'
-              ? `${selected.id} · Entorno`
+              ? `${selected.id} · ${t('Entorno', 'Landscape')}`
               : selected?.kind === 'poi'
                 ? `${selected.id} · POI`
                 : 'General'
@@ -124,14 +126,17 @@ export const QuickCommandModal: React.FC<QuickCommandModalProps> = ({
                 }
               }
             }}
-            placeholder="Escribe un comando CAD (FILLET 8, SMOOTH, RECTO, OFFSET, MIRROR X, ARRAY 3 2...)"
+            placeholder={t(
+              'Escribe un comando CAD (FILLET 8, SMOOTH, RECTO, OFFSET, MIRROR X, ARRAY 3 2...)',
+              'Type a CAD command (FILLET 8, SMOOTH, RECTO, OFFSET, MIRROR X, ARRAY 3 2, MOVE...)',
+            )}
             className="flex-1 bg-transparent text-xs font-mono-tech text-[#EDF0F5] placeholder:text-[#55607A] focus:outline-none"
           />
           <button
             type="button"
             onClick={closeQuickCmd}
             className="p-1 text-[#647088] hover:text-[#F43F5E] cursor-pointer"
-            title="Cerrar (Esc)"
+            title={t('Cerrar (Esc)', 'Close (Esc)')}
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -140,7 +145,10 @@ export const QuickCommandModal: React.FC<QuickCommandModalProps> = ({
         <div className="max-h-72 overflow-y-auto divide-y divide-[#1A202C]">
           {matches.length === 0 ? (
             <div className="px-4 py-3 text-xs font-mono-tech text-[#647088]">
-              Sin coincidencias. Pulsa Enter para intentar ejecutar directamente o Esc para cerrar.
+              {t(
+                'Sin coincidencias. Pulsa Enter para intentar ejecutar directamente o Esc para cerrar.',
+                'No matches. Press Enter to run directly or Esc to close.',
+              )}
             </div>
           ) : (
             matches.map((m, idx) => {
@@ -178,8 +186,8 @@ export const QuickCommandModal: React.FC<QuickCommandModalProps> = ({
         </div>
 
         <div className="px-3.5 py-1.5 bg-[#0B0D11] border-t border-[#1F2736] flex items-center justify-between text-[10px] font-mono-tech text-[#647088]">
-          <span>↑↓ navegar · Tab autocompletar · Enter ejecutar</span>
-          <span>Esc cerrar</span>
+          <span>{t('↑↓ navegar · Tab autocompletar · Enter ejecutar', '↑↓ navigate · Tab autocomplete · Enter run')}</span>
+          <span>{t('Esc cerrar', 'Esc close')}</span>
         </div>
       </div>
     </div>

@@ -12,12 +12,13 @@ import {
   polylineLengthMeters,
 } from '../canvas/coords'
 import { useEditorStore } from '../store/useEditorStore'
+import { useLocale, useT } from '../i18n/useT'
 import {
   ASSET_STATE_LABELS,
-  BACKDROP_PRESETS,
   BUILDING_SKINS,
   DISTRICT_SKINS,
-  ICON_CATALOG,
+  getBackdropPresets,
+  getIconCatalog,
   LANDSCAPE_TYPE_STYLES,
   NARRATIVE_LABELS,
   NEO_DISTRICT_COLORS,
@@ -52,13 +53,16 @@ import {
 const IconPicker: React.FC<{
   value: IconKey
   onChange: (key: IconKey) => void
-}> = ({ value, onChange }) => (
+}> = ({ value, onChange }) => {
+  const locale = useLocale()
+  const t = useT()
+  return (
   <div>
     <label className="block text-[10px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1.5">
-      Icono / Look arquitectónico
+      {t('Icono / Look arquitectónico', 'Icon / Architectural look')}
     </label>
     <div className="grid grid-cols-3 gap-1.5">
-      {ICON_CATALOG.map((item) => {
+      {getIconCatalog(locale).map((item) => {
         const selected = value === item.key
         return (
           <button
@@ -91,9 +95,12 @@ const IconPicker: React.FC<{
       })}
     </div>
   </div>
-)
+  )
+}
 
 export const InspectorPanel: React.FC = () => {
+  const locale = useLocale()
+  const t = useT()
   const projectPath = useEditorStore((s) => s.projectPath)
   const projectIndex = useEditorStore((s) => s.projectIndex)
   const districts = useEditorStore((s) => s.districts)
@@ -2571,15 +2578,15 @@ export const InspectorPanel: React.FC = () => {
   return (
     <aside className="w-80 shrink-0 dark-panel border-l border-[#2A3242] flex flex-col h-full overflow-y-auto p-3.5 space-y-3 z-10">
       <div className="border-b border-[#2A3242] pb-2.5">
-        <NeoBadge color="#34D399">PROYECTO GLOBAL</NeoBadge>
+        <NeoBadge color="#34D399">{t('PROYECTO GLOBAL', 'GLOBAL PROJECT')}</NeoBadge>
         <h2 className="font-bold text-xs uppercase tracking-wider text-[#EDF0F5] mt-1.5">
-          Configuración, Escena y Narrativa
+          {t('Configuración, Escena y Narrativa', 'Settings, Scene & Narrative')}
         </h2>
       </div>
 
       <div>
         <label className="block text-[10px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1">
-          Nombre
+          {t('Nombre', 'Name')}
         </label>
         <NeoInput
           value={projectIndex.nombre}
@@ -2589,7 +2596,7 @@ export const InspectorPanel: React.FC = () => {
 
       <div>
         <label className="block text-[10px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1">
-          Descripción
+          {t('Descripción', 'Description')}
         </label>
         <NeoTextarea
           rows={2}
@@ -2602,10 +2609,10 @@ export const InspectorPanel: React.FC = () => {
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#E5A93C] flex items-center gap-1.5">
             <ImageIcon className="w-3.5 h-3.5" />
-            Ambientación de fondo 2D
+            {t('Ambientación de fondo 2D', '2D Backdrop Atmosphere')}
           </span>
           <NeoButton size="sm" variant="ghost" onClick={handleImportBackdrop}>
-            Subir...
+            {t('Subir...', 'Upload...')}
           </NeoButton>
         </div>
         <NeoSelect
@@ -2621,7 +2628,7 @@ export const InspectorPanel: React.FC = () => {
             })
           }}
         >
-          {BACKDROP_PRESETS.map((p) => (
+          {getBackdropPresets(locale).map((p) => (
             <option key={p.id} value={p.id}>
               {p.label}
             </option>
@@ -2631,11 +2638,11 @@ export const InspectorPanel: React.FC = () => {
 
       <div className="bg-[#0D1016] border border-[#232B3A] p-2.5 space-y-2">
         <div className="text-[10px] font-bold uppercase tracking-wider text-[#94A0B8]">
-          Velocidades para regla (m/s)
+          {t('Velocidades para regla (m/s)', 'Ruler travel speeds (m/s)')}
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <label className="block text-[10px] font-mono-tech text-[#647088]">Pie</label>
+            <label className="block text-[10px] font-mono-tech text-[#647088]">{t('Pie', 'Walk')}</label>
             <NeoInput
               type="number"
               step={0.1}
@@ -2652,7 +2659,7 @@ export const InspectorPanel: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-mono-tech text-[#647088]">Trote</label>
+            <label className="block text-[10px] font-mono-tech text-[#647088]">{t('Trote', 'Jog')}</label>
             <NeoInput
               type="number"
               step={0.1}
@@ -2669,7 +2676,7 @@ export const InspectorPanel: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[10px] font-mono-tech text-[#647088]">Rápido</label>
+            <label className="block text-[10px] font-mono-tech text-[#647088]">{t('Rápido', 'Fast')}</label>
             <NeoInput
               type="number"
               step={0.1}
@@ -2690,7 +2697,7 @@ export const InspectorPanel: React.FC = () => {
 
       <div>
         <label className="block text-[10px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1">
-          Sistema de ejes
+          {t('Sistema de ejes', 'Axis system')}
         </label>
         <NeoSelect
           value={projectIndex.coordenadas.sistema}
@@ -2703,14 +2710,14 @@ export const InspectorPanel: React.FC = () => {
             })
           }
         >
-          <option value="blender_cad_y_up">+Y Norte (Blender / CAD estándar)</option>
-          <option value="unreal_y_down">+Y Sur (Unreal Engine nativo)</option>
+          <option value="blender_cad_y_up">{t('+Y Norte (Blender / CAD estándar)', '+Y North (Blender / standard CAD)')}</option>
+          <option value="unreal_y_down">{t('+Y Sur (Unreal Engine nativo)', '+Y South (Unreal Engine native)')}</option>
         </NeoSelect>
       </div>
 
       <div>
         <label className="block text-[10px] font-bold uppercase tracking-wider text-[#94A0B8] mb-1">
-          Arco global (arco_global.md)
+          {t('Arco global (arco_global.md)', 'Global arc (arco_global.md)')}
         </label>
         <NeoTextarea
           rows={6}

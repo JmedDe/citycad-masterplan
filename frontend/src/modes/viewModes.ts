@@ -28,6 +28,19 @@ export const VIEW_MODES: Array<{ id: ViewMode; label: string; hint: string }> = 
   { id: 'activos', label: 'Activos', hint: 'Estado de producción de activos (listo vs placeholder)' },
 ]
 
+export function getViewModes(locale: 'es' | 'en'): Array<{ id: ViewMode; label: string; hint: string }> {
+  if (locale === 'es') return VIEW_MODES
+  return [
+    { id: 'atmosferico', label: 'Atmospheric', hint: '2D backdrop, architectural icons, and procedural finishes' },
+    { id: 'zonificacion', label: 'Zoning', hint: 'Semantic colors and hatches per district' },
+    { id: 'tension', label: 'Tension', hint: 'Mood intensity map (T1–T5)' },
+    { id: 'narrativo', label: 'Phases', hint: 'Temporal or narrative phase progression' },
+    { id: 'alturas', label: 'Heights', hint: 'Elevation and proportional hard shadow' },
+    { id: 'movilidad', label: 'Mobility', hint: 'Pedestrian network, fast lanes, and service access' },
+    { id: 'activos', label: 'Assets', hint: 'Production asset status (ready vs placeholder)' },
+  ]
+}
+
 export function resolveBuildingIconKey(b: BuildingEntity): Exclude<IconKey, ''> | null {
   if (b.icono) return b.icono
   const t = (b.tipo || '').toLowerCase()

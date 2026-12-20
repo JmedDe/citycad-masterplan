@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { FileCode2, FolderSearch, Layers, Loader2, Sparkles, X } from 'lucide-react'
 import { desktopApi } from '../api/bridge'
+import { useT } from '../i18n/useT'
 import { useEditorStore } from '../store/useEditorStore'
 import type { CadImportTarget, DxfAuditResult } from '../types/masterplan'
 import { NeoButton, NeoInput } from './ui/NeoPrimitives'
@@ -20,6 +21,7 @@ export const CadImportModal: React.FC = () => {
   const projectPath = useEditorStore((s) => s.projectPath)
   const loadProjectData = useEditorStore((s) => s.loadProjectData)
   const showToast = useEditorStore((s) => s.showToast)
+  const t = useT()
 
   const [filePath, setFilePath] = useState('')
   const [auditing, setAuditing] = useState(false)
@@ -134,10 +136,14 @@ export const CadImportModal: React.FC = () => {
             <FileCode2 className="w-4 h-4 text-[#38BDF8]" />
             <div>
               <h2 className="text-xs font-bold uppercase tracking-wider text-[#EDF0F5]">
-                Auditor e Importador CAD (.DXF)
+                {t('Auditor e Importador CAD (.DXF)', 'CAD Auditor & Importer (.DXF)')}
               </h2>
               <p className="text-[11px] text-[#8E9BB3]">
-                Inspecciona capas por conteo, migra selectivamente o conserva como calco apagable en <code>referencias_cad/</code>.
+                {t(
+                  'Inspecciona capas por conteo, migra selectivamente o conserva como calco apagable en',
+                  'Inspect layers by count, migrate selectively, or keep as a toggleable underlay in',
+                )}{' '}
+                <code>referencias_cad/</code>.
               </p>
             </div>
           </div>
@@ -153,12 +159,12 @@ export const CadImportModal: React.FC = () => {
         <div className="p-3 bg-[#0E1117] border-b border-[#232B3A] flex flex-wrap items-center gap-2">
           <NeoButton size="sm" variant="primary" onClick={handlePickFile} disabled={auditing}>
             <FolderSearch className="w-3.5 h-3.5" />
-            Elegir DXF...
+            {t('Elegir DXF...', 'Browse DXF...')}
           </NeoButton>
           <NeoInput
             value={filePath}
             onChange={(e) => setFilePath(e.target.value)}
-            placeholder="Ruta del archivo .dxf (ej. D:\...\CITY_v5.9.9.dxf)"
+            placeholder={t('Ruta del archivo .dxf (ej. D:\\...\\CITY.dxf)', 'Path to .dxf file (e.g. D:\\...\\CITY.dxf)')}
             className="flex-1 min-w-[260px] font-mono-tech text-[11px]"
           />
           <NeoButton
@@ -167,7 +173,7 @@ export const CadImportModal: React.FC = () => {
             disabled={!filePath.trim() || auditing}
             onClick={() => runAudit(filePath)}
           >
-            {auditing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Auditar'}
+            {auditing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : t('Auditar', 'Audit')}
           </NeoButton>
         </div>
 
@@ -181,9 +187,17 @@ export const CadImportModal: React.FC = () => {
         {!audit ? (
           <div className="p-10 text-center text-xs text-[#8E9BB3] space-y-2">
             <Layers className="w-8 h-8 text-[#38BDF8]/50 mx-auto" />
-            <p>Selecciona un archivo <b>.dxf</b> para auditar sus capas antes de escribir nada en tu proyecto.</p>
+            <p>
+              {t(
+                'Selecciona un archivo .dxf para auditar sus capas antes de escribir nada en tu proyecto.',
+                'Select a .dxf file to audit its layers before writing anything to your project.',
+              )}
+            </p>
             <p className="text-[11px] text-[#647088]">
-              El archivo original se copiará intacto en <code>referencias_cad/</code> junto a un calco vectorial ligero apagable por capa.
+              {t(
+                'El archivo original se copiará intacto en referencias_cad/ junto a un calco vectorial ligero apagable por capa.',
+                'The original file will be copied intact into referencias_cad/ along with a lightweight per-layer vector underlay.',
+              )}
             </p>
           </div>
         ) : (
@@ -201,14 +215,14 @@ export const CadImportModal: React.FC = () => {
                     onClick={() => applyAllTarget('overlay_only')}
                     className="px-2 py-0.5 bg-[#171C26] border border-[#2A3242] hover:border-[#38BDF8] text-[10px] text-[#94A0B8] hover:text-white cursor-pointer"
                   >
-                    Todo a Calco
+                    {t('Todo a Calco', 'All to Underlay')}
                   </button>
                   <button
                     onClick={applySuggested}
                     className="px-2 py-0.5 bg-[#171C26] border border-[#2A3242] hover:border-[#E5A93C] text-[10px] text-[#F0BA52] cursor-pointer flex items-center gap-1"
                   >
                     <Sparkles className="w-3 h-3" />
-                    Auto-sugerencias
+                    {t('Auto-sugerencias', 'Auto-suggest')}
                   </button>
                 </div>
               </div>
