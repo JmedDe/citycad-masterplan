@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+@layer base {
+  :root {
+    --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --void-bg: #0b0d11;
+    --panel-top: #161a23;
+    --panel-bot: #101319;
+    --card-top: #1e2430;
+    --card-bot: #151922;
+    --border-hair: #2a3242;
+    --border-strong: #394459;
+    --ink-main: #edf0f5;
+    --ink-sec: #94a0b8;
+    --ink-muted: #647088;
+    --accent-amber: #e5a93c;
+    --accent-cyan: #38bdf8;
+    --accent-mint: #34d399;
+    --accent-crimson: #f43f5e;
+    --accent-violet: #a78bfa;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--void-bg);
+    color: var(--ink-main);
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.dark-panel {
+  background: linear-gradient(180deg, #161a23 0%, #101319 100%);
+  border-color: #2a3242;
+}
+
+.dark-card {
+  background: linear-gradient(180deg, #1c222e 0%, #131720 100%);
+  border: 1px solid #2a3242;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.dark-bevel {
+  border: 1px solid #2e3748;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.dark-press {
+  transition:
+    transform 90ms ease,
+    box-shadow 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.dark-press:hover:not(:disabled) {
+  border-color: #4b5873;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+.dark-press:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Scrollbar arquitectónica oscura */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e1117;
+  border-left: 1px solid #212836;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f384a;
+  border: 1px solid #161a23;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #46536b;
+}

@@ -1,0 +1,6 @@
+pywebview>=6.0
+pydantic>=2.10
+shapely>=2.0
+ezdxf>=1.4
+Pillow>=11.0
+pytest>=8.0
